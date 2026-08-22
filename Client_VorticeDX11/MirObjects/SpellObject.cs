@@ -64,7 +64,7 @@ namespace Client.MirObjects
                     Blend = true;
                     break;
                 case Spell.DigOutZombie:
-                    BodyLibrary = (ushort)Monster.DigOutZombie < Libraries.Monsters.Count() ? Libraries.Monsters[(ushort)Monster.DigOutZombie] : Libraries.Magic;
+                    BodyLibrary = (ushort)Monster.DigOutZombie < Libraries.Monsters.Count() ? Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.DigOutZombie)] : Libraries.Magic;
                     DrawFrame = 304 + (byte) Direction;
                     FrameCount = 0;
                     Blend = false;
@@ -158,25 +158,25 @@ namespace Client.MirObjects
                     SoundManager.PlaySound(8302);
                     break;
                 case Spell.MapQuake1:
-                    MapControl.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.HellLord], 27, 12, 1200, CurrentLocation) { Blend = false });
+                    MapControl.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.HellLord)], 27, 12, 1200, CurrentLocation) { Blend = false });
                     SoundManager.PlaySound(8304);
                     break;
                 case Spell.MapQuake2:
-                    MapControl.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.HellLord], 39, 13, 1300, CurrentLocation) { Blend = false });
+                    MapControl.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.HellLord)], 39, 13, 1300, CurrentLocation) { Blend = false });
                     SoundManager.PlaySound(8304);
                     break;
                 case Spell.DigOutArmadillo:
-                    BodyLibrary = Libraries.Monsters[(ushort)Monster.Armadillo];
+                    BodyLibrary = Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Armadillo)];
                     DrawFrame = 472 + (byte)Direction;
                     FrameCount = 0;
                     Blend = false;
                     break;
                 case Spell.GeneralMeowMeowThunder:                
-                    MapControl.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.GeneralMeowMeow], 562, 7, 700, CurrentLocation) { Blend = true });
+                    MapControl.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.GeneralMeowMeow)], 562, 7, 700, CurrentLocation) { Blend = true });
                     SoundManager.PlaySound(8321);
                     break;
                 case Spell.StoneGolemQuake:
-                    BodyLibrary = Libraries.Monsters[(ushort)Monster.StoneGolem];
+                    BodyLibrary = Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.StoneGolem)];
                     DrawFrame = 368 + (int)Direction * 8;
                     FrameInterval = 100;
                     FrameCount = 8;
@@ -186,7 +186,7 @@ namespace Client.MirObjects
                     SoundManager.PlaySound(8304);
                     break;
                 case Spell.EarthGolemPile:
-                    BodyLibrary = Libraries.Monsters[(ushort)Monster.EarthGolem];
+                    BodyLibrary = Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.EarthGolem)];
                     DrawFrame = 441;
                     FrameInterval = 100;
                     FrameCount = 12;
@@ -196,7 +196,7 @@ namespace Client.MirObjects
                     SoundManager.PlaySound(8331);
                     break;
                 case Spell.TreeQueenMassRoots:
-                    BodyLibrary = Libraries.Monsters[(ushort)Monster.TreeQueen];
+                    BodyLibrary = Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.TreeQueen)];
                     DrawFrame = 82;
                     FrameInterval = 100;
                     FrameCount = 15;
@@ -204,10 +204,10 @@ namespace Client.MirObjects
                     Repeat = false;
                     DrawBehind = true;
                     SoundManager.PlaySound(8341);
-                    MapControl.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.TreeQueen], 97, 15, 1400, CurrentLocation) { Blend = true });
+                    MapControl.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.TreeQueen)], 97, 15, 1400, CurrentLocation) { Blend = true });
                     break;
                 case Spell.TreeQueenGroundRoots:
-                    BodyLibrary = Libraries.Monsters[(ushort)Monster.TreeQueen];
+                    BodyLibrary = Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.TreeQueen)];
                     DrawFrame = 48;
                     FrameInterval = 100;
                     FrameCount = 9;
@@ -215,10 +215,10 @@ namespace Client.MirObjects
                     Repeat = false;
                     DrawBehind = true;
                     SoundManager.PlaySound(8342);
-                    MapControl.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.TreeQueen], 57, 9, 900, CurrentLocation) { Blend = true });
+                    MapControl.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.TreeQueen)], 57, 9, 900, CurrentLocation) { Blend = true });
                     break;
                 case Spell.TreeQueenRoot:
-                    BodyLibrary = Libraries.Monsters[(ushort)Monster.TreeQueen];
+                    BodyLibrary = Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.TreeQueen)];
                     DrawFrame = 112;
                     FrameInterval = 100;
                     FrameCount = 15;
@@ -228,8 +228,8 @@ namespace Client.MirObjects
                     SoundManager.PlaySound(8343);
                     break;
                 case Spell.TucsonGeneralRock:
-                    MapControl.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.TucsonGeneral], 552, 20, 2000, CurrentLocation) { Repeat = false, Blend = false });
-                    BodyLibrary = Libraries.Monsters[(ushort)Monster.TucsonGeneral];
+                    MapControl.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.TucsonGeneral)], 552, 20, 2000, CurrentLocation) { Repeat = false, Blend = false });
+                    BodyLibrary = Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.TucsonGeneral)];
                     DrawFrame = 572;
                     FrameInterval = 100;
                     FrameCount = 20;
@@ -254,7 +254,7 @@ namespace Client.MirObjects
                     Blend = true;
                     break;
                 case Spell.FlyingStatueIceTornado:
-                    BodyLibrary = Libraries.Monsters[(ushort)Monster.FlyingStatue];
+                    BodyLibrary = Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.FlyingStatue)];
                     DrawFrame = 314;
                     FrameInterval = 100;
                     FrameCount = 20;
@@ -263,7 +263,7 @@ namespace Client.MirObjects
                     SoundManager.PlaySound(8303);
                     break;
                 case Spell.DarkOmaKingNuke:
-                    BodyLibrary = Libraries.Monsters[(ushort)Monster.DarkOmaKing];
+                    BodyLibrary = Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.DarkOmaKing)];
                     DrawFrame = 1670 + (int)Direction * 9;
                     FrameInterval = 100;
                     FrameCount = 9;
@@ -272,7 +272,7 @@ namespace Client.MirObjects
                     SoundManager.PlaySound(((ushort)Monster.DarkOmaKing * 10) + 9);
                     break;
                 case Spell.HornedSorcererDustTornado:
-                    BodyLibrary = Libraries.Monsters[(ushort)Monster.HornedSorceror];
+                    BodyLibrary = Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.HornedSorceror)];
                     DrawFrame = 634;
                     FrameInterval = 100;
                     FrameCount = 10;
@@ -281,7 +281,7 @@ namespace Client.MirObjects
                     SoundManager.PlaySound(8306);
                     break;
                 case Spell.Mon409BRockFall:
-                    BodyLibrary = Libraries.Monsters[(ushort)Monster.Mon409B];
+                    BodyLibrary = Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon409B)];
                     DrawFrame = 1178;
                     FrameInterval = 100;
                     FrameCount = 12;
@@ -290,17 +290,17 @@ namespace Client.MirObjects
                     SoundManager.PlaySound(4089);
                     break;
                 case Spell.Mon409BRockSpike:
-                    BodyLibrary = Libraries.Monsters[(ushort)Monster.Mon409B];
+                    BodyLibrary = Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon409B)];
                     DrawFrame = 1358;
                     FrameInterval = 100;
                     FrameCount = 9;
                     Blend = false;
                     Repeat = true;
                     SoundManager.PlaySound(8457);
-                    MapControl.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.Mon409B], 1367, 9, 900, CurrentLocation) { Blend = true });
+                    MapControl.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon409B)], 1367, 9, 900, CurrentLocation) { Blend = true });
                     break;
                 case Spell.Mon409BShield:
-                    BodyLibrary = Libraries.Monsters[(ushort)Monster.Mon409B];
+                    BodyLibrary = Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon409B)];
                     DrawColour = Color.White;
                     DrawFrame = 1341;
                     FrameInterval = 100;
@@ -311,7 +311,7 @@ namespace Client.MirObjects
                     break;
                 case Spell.YangDragonFlame:
                     DrawColour = Color.FromArgb(200, 200, 200, 200);
-                    BodyLibrary = Libraries.Monsters[(ushort)Monster.ChieftainSword];                    
+                    BodyLibrary = Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.ChieftainSword)];                    
                     DrawFrame = 1088;
                     FrameInterval = 100;
                     FrameCount = 10;
@@ -321,28 +321,28 @@ namespace Client.MirObjects
                     break;
                 case Spell.YangDragonIcyBurst:
                     DrawColour = Color.FromArgb(180, 200, 200, 180);
-                    BodyLibrary = Libraries.Monsters[(ushort)Monster.ChieftainSword];
+                    BodyLibrary = Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.ChieftainSword)];
                     DrawFrame = 1314;
                     FrameInterval = 200;
                     FrameCount = 5;
                     Light = 3;
                     Blend = true;
                     Repeat = false;
-                    MapControl.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.ChieftainSword], 1319, 12, 1200, CurrentLocation, CMain.Time + 1000) { Blend = true });
+                    MapControl.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.ChieftainSword)], 1319, 12, 1200, CurrentLocation, CMain.Time + 1000) { Blend = true });
                     break;               
                 case Spell.ShardGuardianIceBomb:
                     DrawColour = Color.FromArgb(158, 158, 158, 255);
-                    BodyLibrary = Libraries.Monsters[(ushort)Monster.ShardGuardian];
+                    BodyLibrary = Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.ShardGuardian)];
                     DrawFrame = 502;
                     FrameInterval = 100;
                     FrameCount = 15;
                     Light = 2;
                     Blend = true;
                     Repeat = false;
-                    MapControl.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.ShardGuardian], 536, 8, 800, CurrentLocation, CMain.Time + 1500) { Blend = true, DrawBehind = true });
+                    MapControl.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.ShardGuardian)], 536, 8, 800, CurrentLocation, CMain.Time + 1500) { Blend = true, DrawBehind = true });
                     break;
                 case Spell.GroundFissure:
-                    BodyLibrary = Libraries.Monsters[(ushort)Monster.MysteriousMonk];
+                    BodyLibrary = Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.MysteriousMonk)];
                     DrawFrame = 744 + (int)Direction * 10;
                     FrameInterval = 100;
                     FrameCount = 10;
@@ -350,22 +350,22 @@ namespace Client.MirObjects
                     Blend = true;
                     Repeat = false;
                     DrawBehind = true;
-                    MapControl.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.MysteriousMonk], 824 + (int)Direction * 10, 10, 1000, CurrentLocation) { Blend = true });
+                    MapControl.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.MysteriousMonk)], 824 + (int)Direction * 10, 10, 1000, CurrentLocation) { Blend = true });
                     break;
                 case Spell.SkeletonBomb:
                     DrawColour = Color.FromArgb(158, 158, 158, 255);
-                    BodyLibrary = Libraries.Monsters[(ushort)Monster.Swain];
+                    BodyLibrary = Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Swain)];
                     DrawFrame = 528;
                     FrameInterval = 100;
                     FrameCount = 13;
                     Light = 2;
                     Blend = true;
                     Repeat = false;
-                    MapControl.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.Swain], 541, 10, 1000, CurrentLocation, CMain.Time + 1300) { Blend = true, DrawBehind = true });
+                    MapControl.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Swain)], 541, 10, 1000, CurrentLocation, CMain.Time + 1300) { Blend = true, DrawBehind = true });
                     break;
                 case Spell.FlameExplosion:
                     DrawColour = Color.FromArgb(180, 180, 180, 255);
-                    BodyLibrary = Libraries.Monsters[(ushort)Monster.Swain1];
+                    BodyLibrary = Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Swain1)];
                     DrawFrame = 699;
                     FrameInterval = 200;
                     FrameCount = 9;
@@ -373,24 +373,24 @@ namespace Client.MirObjects
                     Blend = true;
                     Repeat = false;
                     DrawBehind = true;
-                    MapControl.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.Swain1], 708, 5, 1000, CurrentLocation, CMain.Time + 1800) { Blend = true});
+                    MapControl.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Swain1)], 708, 5, 1000, CurrentLocation, CMain.Time + 1800) { Blend = true});
                     break;
                 case Spell.ButcherFlyAxe:
-                    BodyLibrary = Libraries.Monsters[(ushort)Monster.Butcher];
+                    BodyLibrary = Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Butcher)];
                     DrawFrame = 685;
                     FrameInterval = 100;
                     FrameCount = 5;
                     Blend = true;
                     Repeat = true;
                     SoundManager.PlaySound(8306);
-                    MapControl.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.Butcher], 680, 5, 1000, CurrentLocation) { Blend = true });
+                    MapControl.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Butcher)], 680, 5, 1000, CurrentLocation) { Blend = true });
                     break;
                 case Spell.RiklebitesRollCall:           
-                    MapControl.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.Riklebites], 1102, 10, 2000, CurrentLocation) { Blend = true, DrawBehind = true });
+                    MapControl.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Riklebites)], 1102, 10, 2000, CurrentLocation) { Blend = true, DrawBehind = true });
                     break;
                 case Spell.RiklebitesBlast:
                     DrawColour = Color.FromArgb(200, 200, 200, 200);
-                    BodyLibrary = Libraries.Monsters[(ushort)Monster.Riklebites];
+                    BodyLibrary = Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Riklebites)];
                     DrawFrame = 1067;
                     FrameInterval = 200;
                     FrameCount = 6;
@@ -398,11 +398,11 @@ namespace Client.MirObjects
                     Blend = true;
                     Repeat = false;
                     DrawBehind = false;
-                    MapControl.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.Riklebites], 1073, 11, 1100, CurrentLocation) { Blend = true, DrawBehind = true });
+                    MapControl.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Riklebites)], 1073, 11, 1100, CurrentLocation) { Blend = true, DrawBehind = true });
                     break;
                 case Spell.SwordFormation:
                     DrawColour = Color.FromArgb(180, 200, 200, 160);
-                    BodyLibrary = Libraries.Monsters[(ushort)Monster.Mon550N];
+                    BodyLibrary = Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon550N)];
                     DrawFrame = 450;
                     FrameInterval = 100;
                     FrameCount = 10;
@@ -410,10 +410,10 @@ namespace Client.MirObjects
                     Blend = true;
                     Repeat = false;
                     DrawBehind = true;
-                    MapControl.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.Mon550N], 460, 8, 800, CurrentLocation, CMain.Time + 1000) { Blend = true});
+                    MapControl.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon550N)], 460, 8, 800, CurrentLocation, CMain.Time + 1000) { Blend = true});
                     break;
                 case Spell.Mon564NWhirlwind:
-                    BodyLibrary = Libraries.Monsters[(ushort)Monster.Mon564N];
+                    BodyLibrary = Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon564N)];
                     DrawColour = Color.FromArgb(180, 255, 200, 180);
                     LightColour = Color.White;
                     Light = 3;
@@ -425,7 +425,7 @@ namespace Client.MirObjects
                     SoundManager.PlaySound(8306);
                     break;
                 case Spell.Mon570BRupture:
-                    BodyLibrary = Libraries.Monsters[(ushort)Monster.Mon570B];
+                    BodyLibrary = Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon570B)];
                     DrawColour = Color.FromArgb(180, 255, 200, 180);
                     LightColour = Color.White;
                     Light = 3;
@@ -438,7 +438,7 @@ namespace Client.MirObjects
                     SoundManager.PlaySound(8306);
                     break;
                 case Spell.Mon570BLightningCloud:
-                    BodyLibrary = Libraries.Monsters[(ushort)Monster.Mon570B];
+                    BodyLibrary = Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon570B)];
                     DrawColour = Color.FromArgb(180, 200, 200, 180);
                     LightColour = Color.White;
                     Light = 1;
@@ -449,10 +449,10 @@ namespace Client.MirObjects
                     Repeat = false;
                     DrawBehind = true;
                     SoundManager.PlaySound(8306);
-                    MapControl.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.Mon570B], 566, 8, 300, CurrentLocation, CMain.Time + 1000) { Blend = true });
+                    MapControl.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon570B)], 566, 8, 300, CurrentLocation, CMain.Time + 1000) { Blend = true });
                     break;
                 case Spell.Mon571BFireBomb:
-                    BodyLibrary = Libraries.Monsters[(ushort)Monster.Mon571B];
+                    BodyLibrary = Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon571B)];
                     DrawColour = Color.FromArgb(180, 200, 200, 180);
                     LightColour = Color.White;
                     Light = 3;
@@ -462,10 +462,10 @@ namespace Client.MirObjects
                     Blend = true;
                     Repeat = true;
                     SoundManager.PlaySound(8306);
-                    MapControl.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.Mon571B], 584, 6, 600, CurrentLocation) { Blend = true });
+                    MapControl.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon571B)], 584, 6, 600, CurrentLocation) { Blend = true });
                     break;
                 case Spell.Mon572BFlame:
-                    BodyLibrary = Libraries.Monsters[(ushort)Monster.Mon572B];
+                    BodyLibrary = Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon572B)];
                     DrawColour = Color.FromArgb(180, 200, 200, 180);
                     LightColour = Color.White;
                     Light = 3;
@@ -475,10 +475,10 @@ namespace Client.MirObjects
                     Blend = true;
                     Repeat = true;
                     SoundManager.PlaySound(8306);
-                    MapControl.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.Mon572B], 488, 4, 600, CurrentLocation) { Blend = true });
+                    MapControl.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon572B)], 488, 4, 600, CurrentLocation) { Blend = true });
                     break;
                 case Spell.Mon572BDarkVortex:
-                    BodyLibrary = Libraries.Monsters[(ushort)Monster.Mon572B];
+                    BodyLibrary = Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon572B)];
                     DrawColour = Color.FromArgb(180, 200, 200, 180);
                     LightColour = Color.White;
                     Light = 3;
@@ -489,10 +489,10 @@ namespace Client.MirObjects
                     Repeat = true;
                     DrawBehind = true;
                     SoundManager.PlaySound(8306);
-                    MapControl.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.Mon572B], 516, 7, 600, CurrentLocation) { Blend = false });
+                    MapControl.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon572B)], 516, 7, 600, CurrentLocation) { Blend = false });
                     break;
                 case Spell.Mon573BBigCobweb:
-                    BodyLibrary = Libraries.Monsters[(ushort)Monster.Mon573B];
+                    BodyLibrary = Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon573B)];
                     DrawColour = Color.FromArgb(180, 255, 200, 180);
                     LightColour = Color.White;
                     Light = 3;
@@ -502,10 +502,10 @@ namespace Client.MirObjects
                     Blend = true;
                     Repeat = true;
                     SoundManager.PlaySound(8306);
-                    MapControl.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.Mon573B], 539, 4, 1000, CurrentLocation) { Blend = true });
+                    MapControl.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon573B)], 539, 4, 1000, CurrentLocation) { Blend = true });
                     break;
                 case Spell.Mon580BPoisonousMist:
-                    BodyLibrary = Libraries.Monsters[(ushort)Monster.Mon580B];
+                    BodyLibrary = Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon580B)];
                     DrawColour = Color.FromArgb(180, 255, 200, 180);
                     LightColour = Color.White;
                     Light = 3;
@@ -518,7 +518,7 @@ namespace Client.MirObjects
                     SoundManager.PlaySound(8306);
                     break;
                 case Spell.Mon580BDenseFog:
-                    BodyLibrary = Libraries.Monsters[(ushort)Monster.Mon580B];
+                    BodyLibrary = Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon580B)];
                     DrawColour = Color.FromArgb(180, 255, 200, 180);
                     LightColour = Color.White;
                     Light = 3;
@@ -531,7 +531,7 @@ namespace Client.MirObjects
                     SoundManager.PlaySound(8306);
                     break;
                 case Spell.Mon580BRoot:
-                    BodyLibrary = Libraries.Monsters[(ushort)Monster.Mon580B];
+                    BodyLibrary = Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon580B)];
                     DrawFrame = 803;
                     FrameInterval = 100;
                     FrameCount = 14;
@@ -541,7 +541,7 @@ namespace Client.MirObjects
                     SoundManager.PlaySound(8343);
                     break;
                 case Spell.Mon609NBomb:
-                    BodyLibrary = Libraries.Monsters[(ushort)Monster.Mon609N];
+                    BodyLibrary = Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon609N)];
                     DrawColour = Color.FromArgb(180, 255, 200, 180);
                     LightColour = Color.White;
                     Light = 3;
@@ -551,7 +551,7 @@ namespace Client.MirObjects
                     Blend = true;
                     Repeat = true;
                     SoundManager.PlaySound(8306);
-                    MapControl.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.Mon609N], 597, 8, 1000, CurrentLocation) { Blend = true });
+                    MapControl.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon609N)], 597, 8, 1000, CurrentLocation) { Blend = true });
                     break;
             }
 

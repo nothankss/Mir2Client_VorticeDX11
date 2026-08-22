@@ -361,47 +361,103 @@ namespace Client.MirScenes.Dialogs
                 matchList.AddRange(C.Matches(currentLine).Cast<Match>());
                 matchList.AddRange(L.Matches(currentLine).Cast<Match>());
 
-                int oldLength = currentLine.Length;
+                matchList = matchList.OrderBy(o => o.Index).ToList();
 
-                foreach (Match match in matchList.OrderBy(o => o.Index).ToList())
+                if (matchList.Count == 0)
                 {
-                    int offSet = oldLength - currentLine.Length;
+                    TextLabel[i].Text = currentLine;
+                    TextLabel[i].MouseWheel += NPCDialog_MouseWheel;
+                    continue;
+                }
 
-                    Capture capture = match.Groups[1].Captures[0];
+                int sourcePosition = 0;
+                int displayOffset = 0;
+
+                foreach (Match match in matchList)
+                {
+                    if (match.Index < sourcePosition) continue;
+
+                    if (match.Index > sourcePosition)
+                    {
+                        string plainText = currentLine.Substring(sourcePosition, match.Index - sourcePosition);
+                        displayOffset += NewInlineText(plainText, Color.White,
+                            TextLabel[i].Location.Add(new Point(displayOffset, 0)));
+                    }
+
                     string txt = match.Groups[2].Captures[0].Value;
                     string action = match.Groups[3].Captures[0].Value;
 
-                    currentLine = currentLine.Remove(capture.Index - 1 - offSet, capture.Length + 2).Insert(capture.Index - 1 - offSet, txt);
-                    string text = currentLine.Substring(0, capture.Index - 1 - offSet) + " ";
-                    Size size = TextRenderer.MeasureText(CMain.Graphics, text, TextLabel[i].Font, TextLabel[i].Size, TextFormatFlags.TextBoxControl);
-
                     if (R.Match(match.Value).Success)
-                        NewButton(txt, action, TextLabel[i].Location.Add(new Point(size.Width - 10, 0)));
+                        displayOffset += NewButton(txt, action,
+                            TextLabel[i].Location.Add(new Point(displayOffset, 0)));
 
                     if (C.Match(match.Value).Success)
-                        NewColour(txt, action, TextLabel[i].Location.Add(new Point(size.Width - 10, 0)));
+                        displayOffset += NewColour(txt, action,
+                            TextLabel[i].Location.Add(new Point(displayOffset, 0)));
 
                     if (L.Match(match.Value).Success)
-                        NewButton(txt, null, TextLabel[i].Location.Add(new Point(size.Width - 10, 0)), action);
+                        displayOffset += NewButton(txt, null,
+                            TextLabel[i].Location.Add(new Point(displayOffset, 0)), action);
+
+                    sourcePosition = match.Index + match.Length;
                 }
 
-                TextLabel[i].Text = currentLine;
+                if (sourcePosition < currentLine.Length)
+                {
+                    NewInlineText(currentLine.Substring(sourcePosition), Color.White,
+                        TextLabel[i].Location.Add(new Point(displayOffset, 0)));
+                }
+
+                TextLabel[i].Text = string.Empty;
                 TextLabel[i].MouseWheel += NPCDialog_MouseWheel;
             }
         }
 
-        private void NewButton(string text, string key, Point p, string link = "")
+        private int MeasureInlineText(string text)
         {
+            if (string.IsNullOrEmpty(text)) return 0;
+
+            return TextRenderer.MeasureText(CMain.Graphics, text, font, Size.Empty,
+                TextFormatFlags.NoPadding | TextFormatFlags.SingleLine).Width;
+        }
+
+        private int NewInlineText(string text, Color colour, Point p)
+        {
+            int width = MeasureInlineText(text);
+            if (width == 0) return 0;
+
             MirLabel temp = new MirLabel
             {
-                AutoSize = true,
                 Visible = true,
                 Parent = this,
                 Location = p,
+                Size = new Size(width, 20),
+                Text = text,
+                ForeColour = colour,
+                Font = font,
+                DrawFormat = TextFormatFlags.NoPadding | TextFormatFlags.SingleLine,
+                NotControl = true
+            };
+            temp.MouseWheel += NPCDialog_MouseWheel;
+            TextButtons.Add(temp);
+
+            return width;
+        }
+
+        private int NewButton(string text, string key, Point p, string link = "")
+        {
+            int width = MeasureInlineText(text);
+            MirLabel temp = new MirLabel
+            {
+                Visible = true,
+                Parent = this,
+                Location = p,
+                Size = new Size(width, 20),
                 Text = text,
                 ForeColour = Color.Yellow,
                 Sound = SoundList.ButtonC,
-                Font = font
+                Font = font,
+                DrawFormat = TextFormatFlags.NoPadding | TextFormatFlags.SingleLine
             };
 
             temp.MouseEnter += (o, e) => temp.ForeColour = Color.Red;
@@ -434,25 +490,13 @@ namespace Client.MirScenes.Dialogs
             temp.MouseWheel += NPCDialog_MouseWheel;
 
             TextButtons.Add(temp);
+            return width;
         }
 
-        private void NewColour(string text, string colour, Point p)
+        private int NewColour(string text, string colour, Point p)
         {
             Color textColour = Color.FromName(colour);
-
-            MirLabel temp = new MirLabel
-            {
-                AutoSize = true,
-                Visible = true,
-                Parent = this,
-                Location = p,
-                Text = text,
-                ForeColour = textColour,
-                Font = font
-            };
-            temp.MouseWheel += NPCDialog_MouseWheel;
-
-            TextButtons.Add(temp);
+            return NewInlineText(text, textColour, p);
         }
 
         public void CheckQuestButtonDisplay()
@@ -464,7 +508,15 @@ namespace Client.MirScenes.Dialogs
             NPCObject npc = (NPCObject)MapControl.GetObject(GameScene.NPCID);
             if (npc != null)
             {
-                string[] nameSplit = npc.Name.Split('_');
+                string displayName = npc.Name;
+                if (GameScene.MapInfoList.TryGetValue(GameScene.Scene.MapControl.Index, out BigMapRecord record))
+                {
+                    ClientNPCInfo info = record.MapInfo.NPCs.FirstOrDefault(x => x.ObjectID == npc.ObjectID);
+                    if (info != null)
+                        displayName = info.FriendlyName;
+                }
+
+                string[] nameSplit = displayName.Split('_');
                 NameLabel.Text = nameSplit[0];
 
                 if (npc.GetAvailableQuests().Any())
@@ -1608,7 +1660,7 @@ namespace Client.MirScenes.Dialogs
             {
                 ItemCells[1].Item = new UserItem(Materials[0]);
                 ItemCells[1].Item.Count = MaterialsCount[0];
-                NeedItemLabel1.Text = Regex.Replace(ItemCells[1].Item.Info.Name, @"[\d-]", string.Empty) + "\n数量" + MaterialsCount[0].ToString();
+                NeedItemLabel1.Text = Regex.Replace(ItemCells[1].Item.Info.FriendlyName, @"[\d-]", string.Empty) + "\n数量" + MaterialsCount[0].ToString();
             }
             else
             {
@@ -1620,7 +1672,7 @@ namespace Client.MirScenes.Dialogs
             {
                 ItemCells[2].Item = new UserItem(Materials[1]);
                 ItemCells[2].Item.Count = MaterialsCount[1];
-                NeedItemLabel2.Text = Regex.Replace(ItemCells[2].Item.Info.Name, @"[\d-]", string.Empty) + "\n数量" + MaterialsCount[1].ToString();
+                NeedItemLabel2.Text = Regex.Replace(ItemCells[2].Item.Info.FriendlyName, @"[\d-]", string.Empty) + "\n数量" + MaterialsCount[1].ToString();
             }
             else
             {

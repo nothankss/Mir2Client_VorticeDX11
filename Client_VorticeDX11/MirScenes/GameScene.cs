@@ -2090,7 +2090,7 @@ namespace Client.MirScenes
                     Sound = SoundList.ButtonA,
                     Parent = BigMapDialog.ViewPort,
                     Location = new Point(20, 38),
-                    Hint = mInfo.Title,
+                    Hint = DatabaseLanguage.Map(mInfo.Destination, mInfo.Title),
                     Visible = false
                 };
                 button.MouseEnter += (o, e) =>
@@ -4003,12 +4003,12 @@ namespace Client.MirScenes
                         }
                     case 2: //RedFoxman
                         {
-                            effect = new Effect(Libraries.Monsters[(ushort)Monster.RedFoxman], 243, 10, 500, ob.CurrentLocation);
+                            effect = new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.RedFoxman)], 243, 10, 500, ob.CurrentLocation);
                             break;
                         }
                     case 4: //MutatedManWorm
                         {
-                            effect = new Effect(Libraries.Monsters[(ushort)Monster.MutatedManworm], 272, 6, 500, ob.CurrentLocation);
+                            effect = new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.MutatedManworm)], 272, 6, 500, ob.CurrentLocation);
 
                             SoundManager.PlaySound(((ushort)Monster.MutatedManworm) * 10 + 7);
                             playDefaultSound = false;
@@ -4016,54 +4016,54 @@ namespace Client.MirScenes
                         }
                     case 5: //WitchDoctor
                         {
-                            effect = new Effect(Libraries.Monsters[(ushort)Monster.WitchDoctor], 328, 20, 1000, ob.CurrentLocation);
+                            effect = new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.WitchDoctor)], 328, 20, 1000, ob.CurrentLocation);
                             SoundManager.PlaySound(((ushort)Monster.WitchDoctor) * 10 + 7);
                             playDefaultSound = false;
                             break;
                         }
                     case 6: //TurtleKing
                         {
-                            effect = new Effect(Libraries.Monsters[(ushort)Monster.TurtleKing], 946, 10, 500, ob.CurrentLocation);
+                            effect = new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.TurtleKing)], 946, 10, 500, ob.CurrentLocation);
                             break;
                         }
                     case 7: //Mandrill
                         {
-                            effect = new Effect(Libraries.Monsters[(ushort)Monster.Mandrill], 320, 10, 1000, ob.CurrentLocation);
+                            effect = new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mandrill)], 320, 10, 1000, ob.CurrentLocation);
                             SoundManager.PlaySound(((ushort)Monster.Mandrill) * 10 + 6);
                             playDefaultSound = false;
                             break;
                         }
                     case 8: //DarkCaptain
                         {
-                            ob.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.DarkCaptain], 1248, 10, 1000, ob.CurrentLocation));
+                            ob.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.DarkCaptain)], 1248, 10, 1000, ob.CurrentLocation));
                             SoundManager.PlaySound(((ushort)Monster.DarkCaptain) * 10 + 8);
                             playDefaultSound = false;
                             break;
                         }
                     case 9: //Doe
                         {
-                            effect = new Effect(Libraries.Monsters[(ushort)Monster.Doe], 208, 10, 1000, ob.CurrentLocation);
+                            effect = new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Doe)], 208, 10, 1000, ob.CurrentLocation);
                             SoundManager.PlaySound(((ushort)Monster.Doe) * 10 + 7);
                             playDefaultSound = false;
                             break;
                         }
                     case 10: //Mon409B
                         {
-                            MapControl.Effects.Add(effect = new Effect(Libraries.Monsters[(ushort)Monster.Mon409B], 976, 10, 1000, ob.CurrentLocation));
+                            MapControl.Effects.Add(effect = new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon409B)], 976, 10, 1000, ob.CurrentLocation));
                             SoundManager.PlaySound(8455);
                             playDefaultSound = false;
                             break;
                         }
                     case 11: //SnowWolfKing
                         {
-                            MapControl.Effects.Add(effect = new Effect(Libraries.Monsters[(ushort)Monster.SnowWolfKing], 609, 10, 1000, ob.CurrentLocation));
+                            MapControl.Effects.Add(effect = new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.SnowWolfKing)], 609, 10, 1000, ob.CurrentLocation));
                             SoundManager.PlaySound(8455);
                             playDefaultSound = false;
                             break;
                         }
                     case 12: //Behemoth
                         {
-                            effect = new Effect(Libraries.Monsters[(ushort)Monster.Behemoth], 810, 10, 1000, ob.CurrentLocation);
+                            effect = new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Behemoth)], 810, 10, 1000, ob.CurrentLocation);
                             SoundManager.PlaySound(((ushort)Monster.Behemoth) * 10 + 7);
                             playDefaultSound = false;
                             break;
@@ -4112,66 +4112,66 @@ namespace Client.MirScenes
                         }
                     case 2: //RedFoxman
                         {
-                            ob.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.RedFoxman], 253, 10, 500, ob));
+                            ob.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.RedFoxman)], 253, 10, 500, ob));
                             break;
                         }
                     case 4: //MutatedManWorm
                         {
-                            ob.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.MutatedManworm], 278, 7, 500, ob));
+                            ob.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.MutatedManworm)], 278, 7, 500, ob));
                             SoundManager.PlaySound(((ushort)Monster.MutatedManworm) * 10 + 7);
                             playDefaultSound = false;
                             break;
                         }
                     case 5: //WitchDoctor
                         {
-                            ob.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.WitchDoctor], 348, 20, 1000, ob));
+                            ob.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.WitchDoctor)], 348, 20, 1000, ob));
                             SoundManager.PlaySound(((ushort)Monster.WitchDoctor) * 10 + 7);
                             playDefaultSound = false;
                             break;
                         }
                     case 6: //TurtleKing
                         {
-                            ob.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.TurtleKing], 956, 10, 500, ob));
+                            ob.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.TurtleKing)], 956, 10, 500, ob));
                             break;
                         }
                     case 7: //Mandrill
                         {
-                            ob.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.Mandrill], 330, 10, 1000, ob));
+                            ob.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mandrill)], 330, 10, 1000, ob));
                             SoundManager.PlaySound(((ushort)Monster.Mandrill) * 10 + 6);
                             playDefaultSound = false;
                             break;
                         }
                     case 8: //DarkCaptain
                         {
-                            ob.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.DarkCaptain], 1248, 10, 1000, ob));
+                            ob.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.DarkCaptain)], 1248, 10, 1000, ob));
                             SoundManager.PlaySound(((ushort)Monster.DarkCaptain) * 10 + 9);
                             playDefaultSound = false;
                             break;
                         }
                     case 9: //Doe
                         {
-                            ob.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.Doe], 208, 10, 1000, ob));
+                            ob.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Doe)], 208, 10, 1000, ob));
                             SoundManager.PlaySound(((ushort)Monster.Doe) * 10 + 7);
                             playDefaultSound = false;
                             break;
                         }
                     case 10:
                         {
-                            ob.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.Mon409B], 976, 10, 1000, ob));
+                            ob.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon409B)], 976, 10, 1000, ob));
                             SoundManager.PlaySound(8455);
                             playDefaultSound = false;
                             break;
                         }
                     case 11: //SnowWolfKing
                         {
-                            ob.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.SnowWolfKing], 619, 10, 1000, ob));
+                            ob.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.SnowWolfKing)], 619, 10, 1000, ob));
                             SoundManager.PlaySound(8455);
                             playDefaultSound = false;
                             break;
                         }
                     case 12: //Behemoth
                         {
-                            ob.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.Behemoth], 820, 5, 500, ob));
+                            ob.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Behemoth)], 820, 5, 500, ob));
                             SoundManager.PlaySound(((ushort)Monster.Behemoth) * 10 + 7);
                             playDefaultSound = false;
                             break;
@@ -4737,7 +4737,7 @@ namespace Client.MirScenes
                 {
                     // Sanjian
                     case SpellEffect.FurbolgWarriorCritical:
-                        ob.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.FurbolgWarrior], 448, 6, 600, ob));
+                        ob.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.FurbolgWarrior)], 448, 6, 600, ob));
                         SoundManager.PlaySound(20000 + (ushort)Spell.FatalSword * 10);
                         break;
 
@@ -4766,16 +4766,16 @@ namespace Client.MirScenes
                         ob.Effects.Add(new Effect(Libraries.Magic, 370, 10, 800, ob));
                         break;
                     case SpellEffect.RedMoonEvil:
-                        ob.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.RedMoonEvil], 32, 6, 400, ob) { Blend = false });
+                        ob.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.RedMoonEvil)], 32, 6, 400, ob) { Blend = false });
                         break;
                     case SpellEffect.BloodthirstySpike:
-                        ob.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.ChieftainSword], 1188, 6, 300, ob, CMain.Time + 1200) { Blend = true, DrawBehind = true});
+                        ob.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.ChieftainSword)], 1188, 6, 300, ob, CMain.Time + 1200) { Blend = true, DrawBehind = true});
                         break;
                     case SpellEffect.GroundBurstIce:
-                        ob.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.ShardGuardian], 544, 6, 300, ob, CMain.Time + 1200) { Blend = true, DrawBehind = true});
+                        ob.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.ShardGuardian)], 544, 6, 300, ob, CMain.Time + 1200) { Blend = true, DrawBehind = true});
                         break;
                     case SpellEffect.MirEmperor:
-                        ob.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.MirEmperor], 62, 4, 400, ob) { Blend = false });
+                        ob.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.MirEmperor)], 62, 4, 400, ob) { Blend = false });
                         SoundManager.PlaySound(5347);
                         break;
                     case SpellEffect.TwinDrakeBlade:
@@ -4832,7 +4832,7 @@ namespace Client.MirScenes
                         player.MagicShield = false;
                         break;
                     case SpellEffect.GreatFoxSpirit:
-                        ob.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.GreatFoxSpirit], 375 + (CMain.Random.Next(3) * 20), 20, 1400, ob));
+                        ob.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.GreatFoxSpirit)], 375 + (CMain.Random.Next(3) * 20), 20, 1400, ob));
                         SoundManager.PlaySound(((ushort)Monster.GreatFoxSpirit * 10) + 5);
                         break;
                     case SpellEffect.Entrapment:
@@ -4925,73 +4925,73 @@ namespace Client.MirScenes
                         break;
                     case SpellEffect.TurtleKing:
                         {
-                            Effect ef = new Effect(Libraries.Monsters[(ushort)Monster.TurtleKing], CMain.Random.Next(2) == 0 ? 922 : 934, 12, 1200, ob);
+                            Effect ef = new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.TurtleKing)], CMain.Random.Next(2) == 0 ? 922 : 934, 12, 1200, ob);
                             ef.Played += (o, e) => SoundManager.PlaySound(20000 + (ushort)Spell.HellFire * 10 + 1);
                             ob.Effects.Add(ef);
                         }
                         break;
                     case SpellEffect.Behemoth:
                         {
-                            MapControl.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.Behemoth], 845, 10, 1500, ob.CurrentLocation));
-                            MapControl.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.Behemoth], 835, 10, 1500, ob.CurrentLocation, 0, true) { Blend = false });
+                            MapControl.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Behemoth)], 845, 10, 1500, ob.CurrentLocation));
+                            MapControl.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Behemoth)], 835, 10, 1500, ob.CurrentLocation, 0, true) { Blend = false });
                         }
                         break;
                     case SpellEffect.Stunned:
-                        ob.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.StoningStatue], 632, 10, 1000, ob)
+                        ob.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.StoningStatue)], 632, 10, 1000, ob)
                         {
                             Repeat = p.Time > 0,
                             RepeatUntil = p.Time > 0 ? CMain.Time + p.Time : 0
                         });
                         break;
                     case SpellEffect.IcePillar:
-                        ob.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.IcePillar], 18, 8, 800, ob));
+                        ob.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.IcePillar)], 18, 8, 800, ob));
                         break;
                     case SpellEffect.KingGuard:
                         if (p.EffectType == 0)
                         {
-                            ob.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.KingGuard], 800, 10, 1000, ob) { Blend = false });
+                            ob.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.KingGuard)], 800, 10, 1000, ob) { Blend = false });
                         }
                         else
                         {
-                            ob.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.KingGuard], 810, 10, 1000, ob) { Blend = false });
+                            ob.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.KingGuard)], 810, 10, 1000, ob) { Blend = false });
                         }
                         break;
                     case SpellEffect.FlamingMutantWeb:
-                        ob.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.FlamingMutant], 330, 10, 1000, ob)
+                        ob.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.FlamingMutant)], 330, 10, 1000, ob)
                         {
                             Repeat = p.Time > 0,
                             RepeatUntil = p.Time > 0 ? CMain.Time + p.Time : 0
                         });
                         break;
                     case SpellEffect.DeathCrawlerBreath:
-                        ob.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.DeathCrawler], 304 + ((int)ob.Direction * 9), 9, 400, ob) { Blend = true });
+                        ob.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.DeathCrawler)], 272 + ((int)ob.Direction * 4), 4, 400, ob) { Blend = true });
                         break;
                     case SpellEffect.MoonMist:
                         ob.Effects.Add(new Effect(Libraries.Magic3, 705, 10, 800, ob));
                         break;
                     case SpellEffect.Mon562NLightning:
-                        ob.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.Mon562N], 666, 5, 300, ob) { Blend = true });
-                        ob.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.Mon562N], 671, 5, 1000, ob) { Blend = true });
+                        ob.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon562N)], 666, 5, 300, ob) { Blend = true });
+                        ob.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon562N)], 671, 5, 1000, ob) { Blend = true });
                         break;
                     case SpellEffect.Mon563NPoisonCloud:
-                        ob.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.Mon563N], 733, 4, 300, ob) { Blend = true, DrawBehind = true });
-                        ob.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.Mon563N], 737, 14, 1000, ob) { Blend = true });
+                        ob.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon563N)], 733, 4, 300, ob) { Blend = true, DrawBehind = true });
+                        ob.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon563N)], 737, 14, 1000, ob) { Blend = true });
                         break;
                     case SpellEffect.Mon564NFlame:
-                        ob.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.Mon564N], 756, 16, 800, ob) { Blend = true });
-                        ob.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.Mon564N], 773, 16, 800, ob) { Blend = true, DrawBehind = true });
+                        ob.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon564N)], 756, 16, 800, ob) { Blend = true });
+                        ob.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon564N)], 773, 16, 800, ob) { Blend = true, DrawBehind = true });
                         break;
                     case SpellEffect.Mon572BLightning:
-                        ob.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.Mon572B], 406, 8, 300, ob) { Blend = true });
-                        ob.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.Mon572B], 414, 10, 1000, ob) { Blend = true });
+                        ob.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon572B)], 406, 8, 300, ob) { Blend = true });
+                        ob.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon572B)], 414, 10, 1000, ob) { Blend = true });
                         break;
                     case SpellEffect.Mon573BCobweb:
-                        ob.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.Mon573B], 547, 4, 300, ob) { Blend = true });
-                        ob.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.Mon573B], 551, 4, 1000, ob) { Blend = true });
+                        ob.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon573B)], 547, 4, 300, ob) { Blend = true });
+                        ob.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon573B)], 551, 4, 1000, ob) { Blend = true });
                         break;
                     case SpellEffect.Mon580BSpikeTrap:
-                        ob.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.Mon580B], 803, 14, 900, ob) { Blend = true, DrawBehind = true });
-                        ob.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.Mon580B], 845, 13, 300, ob) { Blend = true, DrawBehind = true });
+                        ob.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon580B)], 803, 14, 900, ob) { Blend = true, DrawBehind = true });
+                        ob.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon580B)], 845, 13, 300, ob) { Blend = true, DrawBehind = true });
                         break;
                     case SpellEffect.Mon580BLightning:
                         {
@@ -5000,7 +5000,7 @@ namespace Client.MirScenes
                             if (direction == MirDirection.Up || direction == MirDirection.Down)
                             {
 
-                                ob.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.Mon580B], 897, 9, 1000, ob));
+                                ob.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon580B)], 897, 9, 1000, ob));
                                 //{
                                 //    Repeat = p.Time > 0,
                                 //    RepeatUntil = p.Time > 0 ? CMain.Time + p.Time : 0
@@ -5008,7 +5008,7 @@ namespace Client.MirScenes
                             }
                             else if (direction == MirDirection.Left || direction == MirDirection.UpLeft || direction == MirDirection.DownLeft)
                             {
-                                ob.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.Mon580B], 888, 9, 1000, ob));
+                                ob.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon580B)], 888, 9, 1000, ob));
                                 //{
                                 //    Repeat = p.Time > 0,
                                 //    RepeatUntil = p.Time > 0 ? CMain.Time + p.Time : 0
@@ -5016,7 +5016,7 @@ namespace Client.MirScenes
                             }
                             else if (direction == MirDirection.Right || direction == MirDirection.UpRight || direction == MirDirection.DownRight)
                             {
-                                ob.Effects.Add(new Effect(Libraries.Monsters[(ushort)Monster.Mon580B], 907, 9, 1000, ob));
+                                ob.Effects.Add(new Effect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon580B)], 907, 9, 1000, ob));
                                 //{
                                 //    Repeat = p.Time > 0,
                                 //    RepeatUntil = p.Time > 0 ? CMain.Time + p.Time : 0
@@ -10628,6 +10628,7 @@ namespace Client.MirScenes
         public int Index;
         public string FileName = String.Empty;
         public string Title = String.Empty;
+        public string DisplayTitle => DatabaseLanguage.Map(Index, Title);
         public ushort MiniMap, BigMap, Music, SetMusic;
         public LightSetting Lights;
         public bool Lightning, Fire;

@@ -84,7 +84,9 @@ namespace Client.MirScenes.Dialogs
                 if (currentRecord == value) return;
                 SetButtonsVisibility(false);
                 currentRecord = value;
-                TitleLabel.Text = currentRecord != null ? currentRecord.MapInfo.Title : string.Empty;
+                TitleLabel.Text = currentRecord != null
+                    ? DatabaseLanguage.Map(currentRecord.Index, currentRecord.MapInfo.Title)
+                    : string.Empty;
                 ViewPort.UserRadarDot.Visible = currentRecord != null && currentRecord.Index == GameScene.Scene.MapControl.Index;
                 SetButtonsVisibility(true);
             }
@@ -98,6 +100,20 @@ namespace Client.MirScenes.Dialogs
             Sort = true;
             Location = Center;
             NotControl = false;
+
+            // Some public resource packs do not contain Title frame 820. Keep
+            // the map usable with an explicit container when the frame is absent.
+            if (Size.IsEmpty)
+            {
+                AutoSize = false;
+                DrawImage = false;
+                DrawControlTexture = true;
+                BackColour = Color.FromArgb(230, 12, 12, 12);
+                Border = true;
+                BorderColour = Color.FromArgb(180, 160, 120);
+                Size = new Size(740, 477);
+                Location = Center;
+            }
 
             ScrollUpButton = new MirButton
             {
@@ -529,7 +545,7 @@ namespace Client.MirScenes.Dialogs
                 };
                 button.MouseEnter += (o, e) =>
                 {
-                    TitleLabel.Text = icon.Title;
+                    TitleLabel.Text = DatabaseLanguage.Map(icon.MapIndex, icon.Title);
                     TitleLabel.Location = new Point(Size.Width / 2 - TitleLabel.Size.Width / 2, 10);
                 };
                 button.MouseLeave += (o, e) =>
@@ -792,10 +808,10 @@ namespace Client.MirScenes.Dialogs
             Visible = false;
             Sound = SoundList.ButtonA;
 
-            string name = string.Empty;
-            if (Info.Name.Contains("_"))
+            string name = Info.FriendlyName;
+            if (name.Contains("_"))
             {
-                string[] splitName = Info.Name.Split('_');
+                string[] splitName = name.Split('_');
 
                 for (int s = 0; s < splitName.Count(); s++)
                 {

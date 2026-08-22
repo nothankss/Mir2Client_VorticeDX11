@@ -23,6 +23,9 @@ namespace Client
         public static Graphics Graphics;
         public static Point MPoint;
         private static bool _sysKeyMessageFilterInstalled;
+        private static bool _applyingWindowMode;
+        private static Rectangle _windowedBounds = Rectangle.Empty;
+        private readonly System.Windows.Forms.Timer _resizeTimer;
 
         public readonly static Stopwatch Timer = Stopwatch.StartNew();
         public readonly static DateTime StartTime = DateTime.Now;
@@ -52,6 +55,9 @@ namespace Client
         {
             InitializeComponent();
 
+            _resizeTimer = new System.Windows.Forms.Timer { Interval = 150 };
+            _resizeTimer.Tick += ResizeTimer_Tick;
+
             EnsureSysKeyMessageFilter();
 
             Application.Idle += Application_Idle;
@@ -66,11 +72,12 @@ namespace Client
             KeyUp += CMain_KeyUp;
             Deactivate += CMain_Deactivate;
             MouseWheel += CMain_MouseWheel;
+            Resize += CMain_Resize;
 
 
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint | ControlStyles.Selectable, true);
             AutoScaleMode = AutoScaleMode.None;
-            FormBorderStyle = Settings.FullScreen ? FormBorderStyle.None : FormBorderStyle.FixedDialog;
+            FormBorderStyle = Settings.FullScreen ? FormBorderStyle.None : FormBorderStyle.Sizable;
             TopMost = Settings.TopMost;
 
             Graphics = CreateGraphics();
@@ -591,6 +598,9 @@ namespace Client
 
         private static void ToggleFullScreen()
         {
+            if (!Settings.FullScreen && Program.Form != null && Program.Form.WindowState != FormWindowState.Minimized)
+                _windowedBounds = Program.Form.Bounds;
+
             Settings.FullScreen = !Settings.FullScreen;
 
             ApplyWindowMode();
@@ -612,34 +622,79 @@ namespace Client
             if (Program.Form == null || Program.Form.IsDisposed)
                 return;
 
-            Program.Form.TopMost = Settings.TopMost;
-
-            if (Settings.FullScreen)
+            _applyingWindowMode = true;
+            try
             {
+                Program.Form.TopMost = Settings.TopMost;
+
+                if (Settings.FullScreen)
+                {
+                    Program.Form.WindowState = FormWindowState.Normal;
+                    if (Program.Form.FormBorderStyle != FormBorderStyle.None)
+                        Program.Form.FormBorderStyle = FormBorderStyle.None;
+
+                    Screen screen;
+                    try
+                    {
+                        screen = Program.Form.IsHandleCreated
+                            ? Screen.FromHandle(Program.Form.Handle)
+                            : Screen.PrimaryScreen;
+                    }
+                    catch
+                    {
+                        screen = Screen.PrimaryScreen;
+                    }
+
+                    Program.Form.Bounds = screen.Bounds;
+                    MirTextBox.RefreshNativeTextBoxStates();
+                    return;
+                }
+
                 Program.Form.WindowState = FormWindowState.Normal;
-                if (Program.Form.FormBorderStyle != FormBorderStyle.None)
-                    Program.Form.FormBorderStyle = FormBorderStyle.None;
+                if (Program.Form.FormBorderStyle != FormBorderStyle.Sizable)
+                    Program.Form.FormBorderStyle = FormBorderStyle.Sizable;
 
-                Screen screen;
-                try
+                if (_windowedBounds.IsEmpty)
                 {
-                    screen = Program.Form.IsHandleCreated
-                        ? Screen.FromHandle(Program.Form.Handle)
-                        : Screen.PrimaryScreen;
+                    Program.Form.ClientSize = new Size(Settings.ScreenWidth, Settings.ScreenHeight);
                 }
-                catch
+                else
                 {
-                    screen = Screen.PrimaryScreen;
+                    Program.Form.Bounds = _windowedBounds;
                 }
 
-                Program.Form.Bounds = screen.Bounds;
-                return;
+                MirTextBox.RefreshNativeTextBoxStates();
             }
+            finally
+            {
+                _applyingWindowMode = false;
+            }
+        }
 
-            Program.Form.WindowState = FormWindowState.Normal;
-            if (Program.Form.FormBorderStyle != FormBorderStyle.FixedDialog)
-                Program.Form.FormBorderStyle = FormBorderStyle.FixedDialog;
-            Program.Form.ClientSize = new Size(Settings.ScreenWidth, Settings.ScreenHeight);
+        private void CMain_Resize(object sender, EventArgs e)
+        {
+            if (_applyingWindowMode || Settings.FullScreen || WindowState == FormWindowState.Minimized)
+                return;
+
+            _resizeTimer.Stop();
+            _resizeTimer.Start();
+        }
+
+        private void ResizeTimer_Tick(object sender, EventArgs e)
+        {
+            _resizeTimer.Stop();
+
+            if (_applyingWindowMode || Settings.FullScreen || WindowState == FormWindowState.Minimized ||
+                ClientSize.Width <= 0 || ClientSize.Height <= 0 || DXManager.Device == null)
+                return;
+
+            DXManager.ResetDevice();
+
+            if (MirScene.ActiveScene == GameScene.Scene)
+            {
+                GameScene.Scene.MapControl.FloorValid = false;
+                GameScene.Scene.TextureValid = false;
+            }
         }
 
         public IntPtr ForceRecreateHandleForSwapChain()
@@ -686,13 +741,34 @@ namespace Client
 
         private sealed class SysKeyMessageFilter : IMessageFilter
         {
+            private bool _altEnterDown;
+
             public bool PreFilterMessage(ref Message m)
             {
                 const int WM_SYSKEYDOWN = 0x0104;
                 const int WM_SYSKEYUP = 0x0105;
                 const int WM_SYSCOMMAND = 0x0112;
                 const int VK_F10 = 0x79;
+                const int VK_RETURN = 0x0D;
                 const int SC_KEYMENU = 0xF100;
+
+                // Text entry controls receive Alt+Enter before the render form does. Handle
+                // it globally so fullscreen can always be toggled from login/chat screens.
+                if (m.Msg == WM_SYSKEYDOWN && m.WParam.ToInt32() == VK_RETURN)
+                {
+                    if (!_altEnterDown)
+                    {
+                        _altEnterDown = true;
+                        ToggleFullScreen();
+                    }
+                    return true;
+                }
+
+                if (m.Msg == WM_SYSKEYUP && m.WParam.ToInt32() == VK_RETURN)
+                {
+                    _altEnterDown = false;
+                    return true;
+                }
 
                 if (m.Msg == WM_SYSKEYDOWN && m.WParam.ToInt32() == VK_F10)
                 {
@@ -810,6 +886,7 @@ namespace Client
 
             Settings.ScreenWidth = width;
             Settings.ScreenHeight = height;
+            _windowedBounds = Rectangle.Empty;
 
             ApplyWindowMode();
 
@@ -864,6 +941,8 @@ namespace Client
             }
             else
             {
+                _resizeTimer.Stop();
+                _resizeTimer.Dispose();
                 Settings.Save();
 
                 DXManager.Dispose();
@@ -896,11 +975,6 @@ namespace Client
                 if (m.WParam.ToInt32() == 0xF100) // SC_KEYMENU
                 {
                     m.Result = IntPtr.Zero;
-                    return;
-                }
-                else if (m.WParam.ToInt32() == 0xF030) // SC_MAXIMISE
-                {
-                    ToggleFullScreen();
                     return;
                 }
             }

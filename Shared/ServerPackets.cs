@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Drawing;
 
 namespace ServerPackets
@@ -549,6 +549,9 @@ namespace ServerPackets
         public uint Gold, Credit;
 
         public bool HasExpandedStorage;
+        public bool HasStoragePassword;
+        public bool RequireStoragePassword;
+        public DateTime StoragePasswordLastSet;
         public DateTime ExpandedStorageExpiryTime;
 
         public List<ClientMagic> Magics = new List<ClientMagic>();
@@ -619,6 +622,9 @@ namespace ServerPackets
             Credit = reader.ReadUInt32();
 
             HasExpandedStorage = reader.ReadBoolean();
+            HasStoragePassword = reader.ReadBoolean();
+            RequireStoragePassword = reader.ReadBoolean();
+            StoragePasswordLastSet = DateTime.FromBinary(reader.ReadInt64());
             ExpandedStorageExpiryTime = DateTime.FromBinary(reader.ReadInt64());
 
             int count = reader.ReadInt32();
@@ -708,6 +714,9 @@ namespace ServerPackets
             writer.Write(Credit);
 
             writer.Write(HasExpandedStorage);
+            writer.Write(HasStoragePassword);
+            writer.Write(RequireStoragePassword);
+            writer.Write(StoragePasswordLastSet.ToBinary());
             writer.Write(ExpandedStorageExpiryTime.ToBinary());
 
             writer.Write(Magics.Count);
@@ -882,7 +891,7 @@ namespace ServerPackets
             Poison = (PoisonType)reader.ReadUInt16();
             Dead = reader.ReadBoolean();
             Hidden = reader.ReadBoolean();
-            Effect = (SpellEffect)reader.ReadByte();
+            Effect = CrystalSkillProtocol.ReadSpellEffect(reader);
             WingEffect = reader.ReadByte();
             Extra = reader.ReadBoolean();
             MountType = reader.ReadInt16();
@@ -925,7 +934,7 @@ namespace ServerPackets
             writer.Write((ushort)Poison);
             writer.Write(Dead);
             writer.Write(Hidden);
-            writer.Write((byte)Effect);
+            CrystalSkillProtocol.WriteSpellEffect(writer, Effect);
             writer.Write(WingEffect);
             writer.Write(Extra);
             writer.Write(MountType);
@@ -2220,15 +2229,16 @@ namespace ServerPackets
         public Color NameColour;
         public Point Location;
         public Monster Image;
-        public ushort AI;
         public MirDirection Direction;
-        public byte Effect, Light;
+        public byte Effect, AI, Light;
         public bool Dead, Skeleton;
         public PoisonType Poison;
         public bool Hidden, Extra;
         public byte ExtraByte;
         public long ShockTime;
         public bool BindingShotCenter;
+        public uint MasterObjectId;
+        public MonsterType Rarity;
 
         public List<BuffType> Buffs = new List<BuffType>();
 
@@ -2238,10 +2248,10 @@ namespace ServerPackets
             Name = reader.ReadString();
             NameColour = Color.FromArgb(reader.ReadInt32());
             Location = new Point(reader.ReadInt32(), reader.ReadInt32());
-            Image = (Monster)reader.ReadUInt16();
+            Image = CrystalMonsterProtocol.ReadImage(reader);
             Direction = (MirDirection)reader.ReadByte();
             Effect = reader.ReadByte();
-            AI = reader.ReadUInt16();
+            AI = reader.ReadByte();
             Light = reader.ReadByte();
             Dead = reader.ReadBoolean();
             Skeleton = reader.ReadBoolean();
@@ -2251,6 +2261,8 @@ namespace ServerPackets
             BindingShotCenter = reader.ReadBoolean();
             Extra = reader.ReadBoolean();
             ExtraByte = reader.ReadByte();
+            MasterObjectId = reader.ReadUInt32();
+            Rarity = (MonsterType)reader.ReadByte();
 
             int count = reader.ReadInt32();
             for (int i = 0; i < count; i++)
@@ -2266,10 +2278,10 @@ namespace ServerPackets
             writer.Write(NameColour.ToArgb());
             writer.Write(Location.X);
             writer.Write(Location.Y);
-            writer.Write((ushort)Image);
+            CrystalMonsterProtocol.WriteImage(writer, Image);
             writer.Write((byte)Direction);
             writer.Write(Effect);
-            writer.Write((ushort)AI);
+            writer.Write(AI);
             writer.Write(Light);
             writer.Write(Dead);
             writer.Write(Skeleton);
@@ -2279,6 +2291,8 @@ namespace ServerPackets
             writer.Write(BindingShotCenter);
             writer.Write(Extra);
             writer.Write((byte)ExtraByte);
+            writer.Write(MasterObjectId);
+            writer.Write((byte)Rarity);
 
             writer.Write(Buffs.Count);
             for (int i = 0; i < Buffs.Count; i++)
@@ -2307,7 +2321,7 @@ namespace ServerPackets
             ObjectID = reader.ReadUInt32();
             Location = new Point(reader.ReadInt32(), reader.ReadInt32());
             Direction = (MirDirection)reader.ReadByte();
-            Spell = (Spell)reader.ReadUInt16();
+            Spell = CrystalSkillProtocol.ReadSpell(reader);
             Level = reader.ReadByte();
             Type = reader.ReadByte();
         }
@@ -2318,7 +2332,7 @@ namespace ServerPackets
             writer.Write(Location.X);
             writer.Write(Location.Y);
             writer.Write((byte)Direction);
-            writer.Write((ushort)Spell);
+            CrystalSkillProtocol.WriteSpell(writer, Spell);
             writer.Write(Level);
             writer.Write(Type);
         }
@@ -3290,7 +3304,7 @@ namespace ServerPackets
         protected override void ReadPacket(BinaryReader reader)
         {
             ObjectID = reader.ReadUInt32();
-            Spell = (Spell)reader.ReadUInt16();
+            Spell = CrystalSkillProtocol.ReadSpell(reader);
             Level = reader.ReadByte();
             Experience = reader.ReadUInt16();
         }
@@ -3298,7 +3312,7 @@ namespace ServerPackets
         protected override void WritePacket(BinaryWriter writer)
         {
             writer.Write(ObjectID);
-            writer.Write((ushort)Spell);
+            CrystalSkillProtocol.WriteSpell(writer, Spell);
             writer.Write(Level);
             writer.Write(Experience);
         }
@@ -3318,7 +3332,7 @@ namespace ServerPackets
 
         protected override void ReadPacket(BinaryReader reader)
         {
-            Spell = (Spell)reader.ReadUInt16();
+            Spell = CrystalSkillProtocol.ReadSpell(reader);
             TargetID = reader.ReadUInt32();
             Target = new Point(reader.ReadInt32(), reader.ReadInt32());
             Cast = reader.ReadBoolean();
@@ -3333,7 +3347,7 @@ namespace ServerPackets
         }
         protected override void WritePacket(BinaryWriter writer)
         {
-            writer.Write((ushort)Spell);
+            CrystalSkillProtocol.WriteSpell(writer, Spell);
             writer.Write(TargetID);
             writer.Write(Target.X);
             writer.Write(Target.Y);
@@ -3359,13 +3373,13 @@ namespace ServerPackets
         protected override void ReadPacket(BinaryReader reader)
         {
             ObjectID = reader.ReadUInt32();
-            Spell = (Spell)reader.ReadUInt16();
+            Spell = CrystalSkillProtocol.ReadSpell(reader);
             Delay = reader.ReadInt64();
         }
         protected override void WritePacket(BinaryWriter writer)
         {
             writer.Write(ObjectID);
-            writer.Write((ushort)Spell);
+            CrystalSkillProtocol.WriteSpell(writer, Spell);
             writer.Write(Delay);
         }
     }
@@ -3377,11 +3391,11 @@ namespace ServerPackets
 
         protected override void ReadPacket(BinaryReader reader)
         {
-            Spell = (Spell)reader.ReadUInt16();
+            Spell = CrystalSkillProtocol.ReadSpell(reader);
         }
         protected override void WritePacket(BinaryWriter writer)
         {
-            writer.Write((ushort)Spell);
+            CrystalSkillProtocol.WriteSpell(writer, Spell);
         }
     }
 
@@ -3407,7 +3421,7 @@ namespace ServerPackets
             Location = new Point(reader.ReadInt32(), reader.ReadInt32());
             Direction = (MirDirection)reader.ReadByte();
 
-            Spell = (Spell)reader.ReadUInt16();
+            Spell = CrystalSkillProtocol.ReadSpell(reader);
             TargetID = reader.ReadUInt32();
 
             Target = new Point(reader.ReadInt32(), reader.ReadInt32());
@@ -3429,7 +3443,7 @@ namespace ServerPackets
             writer.Write(Location.Y);
             writer.Write((byte)Direction);
 
-            writer.Write((ushort)Spell);
+            CrystalSkillProtocol.WriteSpell(writer, Spell);
             writer.Write(TargetID);
 
             writer.Write(Target.X);
@@ -3461,7 +3475,7 @@ namespace ServerPackets
         protected override void ReadPacket(BinaryReader reader)
         {
             ObjectID = reader.ReadUInt32();
-            Effect = (SpellEffect)reader.ReadByte();
+            Effect = CrystalSkillProtocol.ReadSpellEffect(reader);
             EffectType = reader.ReadUInt32();
             DelayTime = reader.ReadUInt32();
             Time = reader.ReadUInt32();
@@ -3469,7 +3483,7 @@ namespace ServerPackets
         protected override void WritePacket(BinaryWriter writer)
         {
             writer.Write(ObjectID);
-            writer.Write((byte)Effect);
+            CrystalSkillProtocol.WriteSpellEffect(writer, Effect);
             writer.Write(EffectType);
             writer.Write(DelayTime);
             writer.Write(Time);
@@ -3486,13 +3500,13 @@ namespace ServerPackets
 
         protected override void ReadPacket(BinaryReader reader)
         {
-            Spell = (Spell)reader.ReadUInt16();
+            Spell = CrystalSkillProtocol.ReadSpell(reader);
             Source = reader.ReadUInt32();
             Destination = reader.ReadUInt32();
         }
         protected override void WritePacket(BinaryWriter writer)
         {
-            writer.Write((ushort)Spell);
+            CrystalSkillProtocol.WriteSpell(writer, Spell);
             writer.Write(Source);
             writer.Write(Destination);
         }
@@ -3510,14 +3524,14 @@ namespace ServerPackets
         {
             TargetID = reader.ReadUInt32();
             Target = new Point(reader.ReadInt32(), reader.ReadInt32());
-            Spell = (Spell)reader.ReadUInt16();
+            Spell = CrystalSkillProtocol.ReadSpell(reader);
         }
         protected override void WritePacket(BinaryWriter writer)
         {
             writer.Write(TargetID);
             writer.Write(Target.X);
             writer.Write(Target.Y);
-            writer.Write((ushort)Spell);
+            CrystalSkillProtocol.WriteSpell(writer, Spell);
         }
     }
 
@@ -3763,13 +3777,13 @@ namespace ServerPackets
         protected override void ReadPacket(BinaryReader reader)
         {
             ObjectID = reader.ReadUInt32();
-            Spell = (Spell)reader.ReadUInt16();
+            Spell = CrystalSkillProtocol.ReadSpell(reader);
             CanUse = reader.ReadBoolean();
         }
         protected override void WritePacket(BinaryWriter writer)
         {
             writer.Write(ObjectID);
-            writer.Write((ushort)Spell);
+            CrystalSkillProtocol.WriteSpell(writer, Spell);
             writer.Write(CanUse);
         }
     }
@@ -3821,14 +3835,14 @@ namespace ServerPackets
         protected override void ReadPacket(BinaryReader reader)
         {
             Location = new Point(reader.ReadInt32(), reader.ReadInt32());
-            Effect = (SpellEffect)reader.ReadByte();
+            Effect = CrystalSkillProtocol.ReadSpellEffect(reader);
             Value = reader.ReadByte();
         }
         protected override void WritePacket(BinaryWriter writer)
         {
             writer.Write(Location.X);
             writer.Write(Location.Y);
-            writer.Write((byte)Effect);
+            CrystalSkillProtocol.WriteSpellEffect(writer, Effect);
             writer.Write(Value);
         }
     }
@@ -3875,7 +3889,7 @@ namespace ServerPackets
             TargetID = reader.ReadUInt32();
             Target = new Point(reader.ReadInt32(), reader.ReadInt32());
             Type = reader.ReadByte();
-            Spell = (Spell)reader.ReadUInt16();
+            Spell = CrystalSkillProtocol.ReadSpell(reader);
             Level = reader.ReadByte();
         }
 
@@ -3889,7 +3903,7 @@ namespace ServerPackets
             writer.Write(Target.X);
             writer.Write(Target.Y);
             writer.Write(Type);
-            writer.Write((ushort)Spell);
+            CrystalSkillProtocol.WriteSpell(writer, Spell);
             writer.Write(Level);
         }
     }
@@ -3995,7 +4009,7 @@ namespace ServerPackets
         {
             ObjectID = reader.ReadUInt32();
             Location = new Point(reader.ReadInt32(), reader.ReadInt32());
-            Spell = (Spell)reader.ReadUInt16();
+            Spell = CrystalSkillProtocol.ReadSpell(reader);
             Direction = (MirDirection)reader.ReadByte();
             Param = reader.ReadBoolean();
         }
@@ -4005,7 +4019,7 @@ namespace ServerPackets
             writer.Write(ObjectID);
             writer.Write(Location.X);
             writer.Write(Location.Y);
-            writer.Write((ushort)Spell);
+            CrystalSkillProtocol.WriteSpell(writer, Spell);
             writer.Write((byte)Direction);
             writer.Write(Param);
         }
@@ -4950,13 +4964,13 @@ namespace ServerPackets
     {
         public override short Index { get { return (short)ServerPacketIds.NPCImageUpdate; } }
 
-        public long ObjectID;
+        public uint ObjectID;
         public ushort Image;
         public Color Colour;
 
         protected override void ReadPacket(BinaryReader reader)
         {
-            ObjectID = reader.ReadInt64();
+            ObjectID = reader.ReadUInt32();
             Image = reader.ReadUInt16();
             Colour = Color.FromArgb(reader.ReadInt32());
         }
@@ -4971,13 +4985,13 @@ namespace ServerPackets
     {
         public override short Index { get { return (short)ServerPacketIds.MountUpdate; } }
 
-        public long ObjectID;
+        public uint ObjectID;
         public short MountType;
         public bool RidingMount;
 
         protected override void ReadPacket(BinaryReader reader)
         {
-            ObjectID = reader.ReadInt64();
+            ObjectID = reader.ReadUInt32();
             MountType = reader.ReadInt16();
             RidingMount = reader.ReadBoolean();
         }
@@ -4993,12 +5007,12 @@ namespace ServerPackets
     {
         public override short Index { get { return (short)ServerPacketIds.TransformUpdate; } }
 
-        public long ObjectID;
+        public uint ObjectID;
         public short TransformType;
 
         protected override void ReadPacket(BinaryReader reader)
         {
-            ObjectID = reader.ReadInt64();
+            ObjectID = reader.ReadUInt32();
             TransformType = reader.ReadInt16();
         }
         protected override void WritePacket(BinaryWriter writer)
@@ -5044,7 +5058,7 @@ namespace ServerPackets
     {
         public override short Index { get { return (short)ServerPacketIds.FishingUpdate; } }
 
-        public long ObjectID;
+        public uint ObjectID;
         public bool Fishing;
         public int ProgressPercent;
         public int ChancePercent;
@@ -5053,7 +5067,7 @@ namespace ServerPackets
 
         protected override void ReadPacket(BinaryReader reader)
         {
-            ObjectID = reader.ReadInt64();
+            ObjectID = reader.ReadUInt32();
             Fishing = reader.ReadBoolean();
             ProgressPercent = reader.ReadInt32();
             ChancePercent = reader.ReadInt32();

@@ -181,6 +181,32 @@ namespace Client
                 Settings.Resolution = (int)eSupportedResolution.w1024h768;
                 Settings.Save();
             }
+
+            // Create the initial swap chain at the configured game resolution.
+            // Previously ScreenWidth/ScreenHeight stayed at 800x600 until the
+            // character entered the game.  The resulting live 800x600 ->
+            // 1024x768 ResizeBuffers call failed while Direct2D still held the
+            // back buffer, leaving the client on a white window.
+            switch (Settings.Resolution)
+            {
+                case 1280:
+                    Settings.ScreenWidth = 1280;
+                    Settings.ScreenHeight = 800;
+                    break;
+                case 1366:
+                    Settings.ScreenWidth = 1366;
+                    Settings.ScreenHeight = 768;
+                    break;
+                case 1920:
+                    Settings.ScreenWidth = 1920;
+                    Settings.ScreenHeight = 1080;
+                    break;
+                default:
+                    Settings.Resolution = 1024;
+                    Settings.ScreenWidth = 1024;
+                    Settings.ScreenHeight = 768;
+                    break;
+            }
         }
 
     }

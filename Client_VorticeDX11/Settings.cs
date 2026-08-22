@@ -202,6 +202,7 @@ namespace Client
         public static void Load()
         {
             GameLanguage.LoadClientLanguage(@".\Language.ini");
+            DatabaseLanguage.Load(@".\DbLanguage.json");
 
             if (!Directory.Exists(DataPath)) Directory.CreateDirectory(DataPath);
             if (!Directory.Exists(MapPath)) Directory.CreateDirectory(MapPath);

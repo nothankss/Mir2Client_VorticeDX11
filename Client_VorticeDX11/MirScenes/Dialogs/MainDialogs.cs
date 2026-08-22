@@ -476,7 +476,10 @@ namespace Client.MirScenes.Dialogs
 
         private void HealthOrb_BeforeDraw(object sender, EventArgs e)
         {
-            if (Libraries.Prguse == null) return;
+            // GameScene can be constructed one frame before UserInformation is
+            // processed. Do not turn that short initialization window into a
+            // render-loop exception that hides the actual network state.
+            if (Libraries.Prguse == null || User == null || User.Stats == null) return;
 
             int height;
             if (User != null && User.HP != User.Stats[Stat.HP])
@@ -516,7 +519,7 @@ namespace Client.MirScenes.Dialogs
 
         private void ExperienceBar_BeforeDraw(object sender, EventArgs e)
         {
-            if (ExperienceBar.Library == null) return;
+            if (ExperienceBar.Library == null || MapObject.User == null) return;
 
             double percent = MapObject.User.Experience / (double)MapObject.User.MaxExperience;
             if (percent > 1) percent = 1;
@@ -532,6 +535,8 @@ namespace Client.MirScenes.Dialogs
 
         private void WeightBar_BeforeDraw(object sender, EventArgs e)
         {
+            if (MapObject.User == null) return;
+
             if (WeightBar.Library == null) return;
             double percent = MapObject.User.CurrentBagWeight / (double)MapObject.User.Stats[Stat.背包负重];
             if (percent > 1) percent = 1;
@@ -1674,7 +1679,7 @@ namespace Client.MirScenes.Dialogs
                     //string key = m.Key > 8 ? string.Format("CTRL F{0}", i) : string.Format("F{0}", m.Key);
 
                     Cells[i - 1].Index = magic.Icon*2;
-                    Cells[i - 1].Hint = string.Format("{0}\n法力值消耗 {1}\n技能冷却 {2}\n快捷键 {3}", magic.Name,
+                    Cells[i - 1].Hint = string.Format("{0}\n法力值消耗 {1}\n技能冷却 {2}\n快捷键 {3}", magic.FriendlyName,
                         (magic.BaseCost + (magic.LevelCost * magic.Level)), Functions.PrintTimeSpanFromMilliSeconds(magic.Delay), key);
 
                     KeyNameLabels[i - 1].Text = "";
@@ -2065,7 +2070,7 @@ namespace Client.MirScenes.Dialogs
             MapControl map = GameScene.Scene.MapControl;
             if (map == null) return;
 
-            MapNameLabel.Text = map.Title;
+            MapNameLabel.Text = map.DisplayTitle;
             LocationLabel.Text = Functions.PointToString(MapObject.User.CurrentLocation);
 
             GameScene.Scene.MainDialog.SModeLabel.Location = new Point((GameScene.Scene.MiniMapDialog.Location.X - 3) - GameScene.Scene.MainDialog.Location.X,
@@ -3620,7 +3625,7 @@ namespace Client.MirScenes.Dialogs
         {
             Magic = magic;
 
-            NameLabel.Text = Magic.Name;
+            NameLabel.Text = Magic.FriendlyName;
 
             LevelLabel.Text = Magic.Level.ToString();
             switch (Magic.Level)
@@ -4084,7 +4089,7 @@ namespace Client.MirScenes.Dialogs
                 Parent = this,
                 Size = new Size(230, 32),
                 DrawFormat = TextFormatFlags.HorizontalCenter | TextFormatFlags.WordBreak,
-                Text = string.Format(GameLanguage.SelectKey, magic.Name)
+                Text = string.Format(GameLanguage.SelectKey, magic.FriendlyName)
             };
 
             NoneButton = new MirButton

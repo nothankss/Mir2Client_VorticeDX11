@@ -6,3 +6,5 @@
 Build/
 .git
 .vs
+# Local item localization dictionary generated from Crystal's maintainer catalog.
+/Client_VorticeDX11/DbLanguage.json

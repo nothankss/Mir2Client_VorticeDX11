@@ -605,6 +605,11 @@ namespace Client.MirGraphics
 
         public bool CheckImage(int index)
         {
+            return CheckImage(index, 0);
+        }
+
+        private bool CheckImage(int index, byte additiveBlackThreshold)
+        {
             if (!_initialized)
                 Initialize();
 
@@ -622,7 +627,7 @@ namespace Client.MirGraphics
                 if ((mi.Width == 0) || (mi.Height == 0))
                     return false;
                 _fStream.Seek(_indexList[index] + 17, SeekOrigin.Begin);
-                mi.CreateTexture(_reader);
+                mi.CreateTexture(_reader, additiveBlackThreshold);
             }
 
             return true;
@@ -742,6 +747,27 @@ namespace Client.MirGraphics
         public void DrawBlend(int index, Point point, Color colour, bool offSet = false, float rate = 1)
         {
             if (!CheckImage(index))
+                return;
+
+            MImage mi = _images[index];
+
+            if (offSet) point.Offset(mi.X, mi.Y);
+
+            if (point.X >= Settings.ScreenWidth || point.Y >= Settings.ScreenHeight || point.X + mi.Width < 0 || point.Y + mi.Height < 0)
+                return;
+
+            bool oldBlend = DXManager.Blending;
+            DXManager.SetBlend(true, rate);
+
+            DXManager.Draw(mi.Image, new Rectangle(0, 0, mi.Width, mi.Height), new Vector3((float)point.X, (float)point.Y, 0.0F), colour);
+
+            DXManager.SetBlend(oldBlend);
+            mi.CleanTime = CMain.Time + Settings.CleanDelay;
+        }
+
+        public void DrawBlendBlackKey(int index, Point point, Color colour, byte blackThreshold, bool offSet = false, float rate = 1)
+        {
+            if (!CheckImage(index, blackThreshold))
                 return;
 
             MImage mi = _images[index];
@@ -954,9 +980,11 @@ namespace Client.MirGraphics
             }
         }
 
-        public unsafe void CreateTexture(BinaryReader reader)
+        public unsafe void CreateTexture(BinaryReader reader, byte additiveBlackThreshold = 0)
         {
             var decompressedData = DecompressData(reader.ReadBytes(Length));
+            if (additiveBlackThreshold > 0)
+                ApplyAdditiveBlackKey(decompressedData, additiveBlackThreshold);
             EnsureAlphaData(decompressedData);
             nint datapoint = 0;
             Image = DXManager.CreateTextureFromBytes(decompressedData, (uint)Width, (uint)Height, ref datapoint);
@@ -971,6 +999,23 @@ namespace Client.MirGraphics
             DXManager.TextureList.Add(this);
             TextureValid = true;
             CleanTime = CMain.Time + Settings.CleanDelay;
+        }
+
+        private void ApplyAdditiveBlackKey(byte[] bgraData, byte threshold)
+        {
+            int expectedBytes = checked(Width * Height * 4);
+            int length = Math.Min(expectedBytes, bgraData.Length);
+
+            for (int i = 0; i + 3 < length; i += 4)
+            {
+                if (Math.Max(bgraData[i], Math.Max(bgraData[i + 1], bgraData[i + 2])) >= threshold)
+                    continue;
+
+                bgraData[i] = 0;
+                bgraData[i + 1] = 0;
+                bgraData[i + 2] = 0;
+                bgraData[i + 3] = 0;
+            }
         }
         static int num1 = 0, num2 = 0, count = 10;
 

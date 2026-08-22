@@ -3,6 +3,7 @@
 public class ClientMagic
 {
     public string Name;
+    public string FriendlyName => DatabaseLanguage.Spell(Spell, Name);
     public Spell Spell;
     public byte BaseCost, LevelCost, Icon;
     public byte Level1, Level2, Level3;
@@ -19,7 +20,7 @@ public class ClientMagic
     public ClientMagic(BinaryReader reader)
     {
         Name = reader.ReadString();
-        Spell = (Spell)reader.ReadUInt16();
+        Spell = CrystalSkillProtocol.ReadSpell(reader);
 
         BaseCost = reader.ReadByte();
         LevelCost = reader.ReadByte();
@@ -44,7 +45,7 @@ public class ClientMagic
     public void Save(BinaryWriter writer)
     {
         writer.Write(Name);
-        writer.Write((ushort)Spell);
+        CrystalSkillProtocol.WriteSpell(writer, Spell);
 
         writer.Write(BaseCost);
         writer.Write(LevelCost);
@@ -265,28 +266,54 @@ public class ClientMovementInfo
 public class ClientNPCInfo
 {
     public uint ObjectID;
-    public string Name;
-    public Point Location;
     public int Icon;
+    public int Index;
+    public string FileName = string.Empty;
+    public string Name = string.Empty;
+    public int MapIndex;
+    public Point Location;
+    public ushort Rate;
+    public ushort Image;
+    public bool ShowOnBigMap;
+    public int BigMapIcon;
     public bool CanTeleportTo;
+
+    public string FriendlyName => DatabaseLanguage.NPC(Index, Name);
 
     public ClientNPCInfo() { }
 
     public ClientNPCInfo(BinaryReader reader)
     {
-        ObjectID = reader.ReadUInt32();
+        Index = reader.ReadInt32();
+        FileName = reader.ReadString();
         Name = reader.ReadString();
+        MapIndex = reader.ReadInt32();
         Location = new Point(reader.ReadInt32(), reader.ReadInt32());
+        Image = reader.ReadUInt16();
+        Rate = reader.ReadUInt16();
+        ShowOnBigMap = reader.ReadBoolean();
+        BigMapIcon = reader.ReadInt32();
+        ObjectID = reader.ReadUInt32();
         Icon = reader.ReadInt32();
         CanTeleportTo = reader.ReadBoolean();
+
+        if (Icon == 0 && BigMapIcon != 0)
+            Icon = BigMapIcon;
     }
 
     public void Save(BinaryWriter writer)
     {
-        writer.Write(ObjectID);
-        writer.Write(Name);
+        writer.Write(Index);
+        writer.Write(FileName ?? string.Empty);
+        writer.Write(Name ?? string.Empty);
+        writer.Write(MapIndex);
         writer.Write(Location.X);
         writer.Write(Location.Y);
+        writer.Write(Image);
+        writer.Write(Rate);
+        writer.Write(ShowOnBigMap);
+        writer.Write(BigMapIcon);
+        writer.Write(ObjectID);
         writer.Write(Icon);
         writer.Write(CanTeleportTo);
     }
@@ -335,6 +362,8 @@ public class ClientMapInfo
 public class ClientQuestInfo
 {
     public int Index;
+
+    public string FriendlyName => DatabaseLanguage.Quest(Index, Name);
 
     public uint NPCIndex;
 

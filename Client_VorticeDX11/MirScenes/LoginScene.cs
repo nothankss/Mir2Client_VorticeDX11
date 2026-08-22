@@ -39,7 +39,16 @@ namespace Client.MirScenes
                     Library = Libraries.ChrSel,
                     Loop = false,
                     Parent = this,
+                    AutoSize = false,
+                    DrawImage = false,
+                    Size = new Size(Settings.ScreenWidth, Settings.ScreenHeight),
                 };
+            // Public Crystal resource packs can contain a ChrSel frame whose
+            // metadata does not produce a usable auto-sized DX11 control.
+            // Draw it explicitly into a full-screen render target instead.
+            _background.BeforeDraw += (o, e) =>
+                Libraries.ChrSel.Draw(_background.Index, Point.Empty,
+                    new Size(Settings.ScreenWidth, Settings.ScreenHeight), Color.White);
 
             _login = new LoginDialog {Parent = _background, Visible = false};
             _login.AccountButton.Click += (o, e) =>

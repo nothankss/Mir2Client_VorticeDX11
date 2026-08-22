@@ -140,8 +140,6 @@ namespace Client.MirGraphics
             _presentClientToTargetScaleX = clientSize.Width > 0 ? targetWidth / (float)clientSize.Width : 1.0f;
             _presentClientToTargetScaleY = clientSize.Height > 0 ? targetHeight / (float)clientSize.Height : 1.0f;
             float scale = MathF.Min(targetWidth / (float)virtualWidth, targetHeight / (float)virtualHeight);
-            if (!Settings.FullScreen && scale > 1.0f)
-                scale = 1.0f;
             float offsetX = MathF.Round((targetWidth - virtualWidth * scale) * 0.5f);
             float offsetY = MathF.Round((targetHeight - virtualHeight * scale) * 0.5f);
             _presentScale = scale;

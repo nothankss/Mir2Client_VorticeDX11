@@ -289,105 +289,105 @@ namespace Client.MirObjects
                     Effects.Add(new BuffEffect(Libraries.Magic3, 7080, 25, 1200, this, true, type, Color.FromArgb(158, 255, 255, 255)) { Repeat = true, DrawBehind = true, Delay = 10000 });
                     break;
                 case BuffType.GeneralMeowMeowShield:
-                    Effects.Add(new BuffEffect(Libraries.Monsters[(ushort)Monster.GeneralMeowMeow], 569, 7, 700, this, true, type) { Repeat = true, Light = 1 });
+                    Effects.Add(new BuffEffect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.GeneralMeowMeow)], 569, 7, 700, this, true, type) { Repeat = true, Light = 1 });
                     SoundManager.PlaySound(8322);
                     break;
                 case BuffType.御体之力:
-                    Effects.Add(new BuffEffect(Libraries.Monsters[(ushort)Monster.PowerUpBead], 62, 6, 600, this, true, type) { Blend = true, Repeat = true });
+                    Effects.Add(new BuffEffect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.PowerUpBead)], 62, 6, 600, this, true, type) { Blend = true, Repeat = true });
                     break;
                 case BuffType.HornedArcherBuff:
-                    Effects.Add(effect = new BuffEffect(Libraries.Monsters[(ushort)Monster.HornedArcher], 524, 6, 600, this, true, type) { Repeat = false });
+                    Effects.Add(effect = new BuffEffect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.HornedArcher)], 524, 6, 600, this, true, type) { Repeat = false });
                     effect.Complete += (o, e) =>
                     {
-                        Effects.Add(new BuffEffect(Libraries.Monsters[(ushort)Monster.HornedArcher], 530, 3, 1000, this, true, type) { Blend = true, Repeat = true });
+                        Effects.Add(new BuffEffect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.HornedArcher)], 530, 3, 1000, this, true, type) { Blend = true, Repeat = true });
                     };
                     break;
                 case BuffType.ColdArcherBuff:
-                    Effects.Add(effect = new BuffEffect(Libraries.Monsters[(ushort)Monster.HornedArcher], 533, 7, 700, this, true, type) { Repeat = false });
+                    Effects.Add(effect = new BuffEffect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.HornedArcher)], 533, 7, 700, this, true, type) { Repeat = false });
                     effect.Complete += (o, e) =>
                     {
-                        Effects.Add(new BuffEffect(Libraries.Monsters[(ushort)Monster.HornedArcher], 540, 3, 1000, this, true, type) { Blend = true, Repeat = true });
+                        Effects.Add(new BuffEffect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.HornedArcher)], 540, 3, 1000, this, true, type) { Blend = true, Repeat = true });
                     };
                     break;
                 case BuffType.HornedColdArcherBuff:
-                    Effects.Add(effect = new BuffEffect(Libraries.Monsters[(ushort)Monster.HornedArcher], 543, 7, 700, this, true, type) { Repeat = false });
+                    Effects.Add(effect = new BuffEffect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.HornedArcher)], 543, 7, 700, this, true, type) { Repeat = false });
                     effect.Complete += (o, e) =>
                     {
-                        Effects.Add(new BuffEffect(Libraries.Monsters[(ushort)Monster.HornedArcher], 550, 3, 1000, this, true, type) { Blend = true, Repeat = true });
+                        Effects.Add(new BuffEffect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.HornedArcher)], 550, 3, 1000, this, true, type) { Blend = true, Repeat = true });
                     };
                     break;
                 case BuffType.HornedWarriorShield:
-                    Effects.Add(new BuffEffect(Libraries.Monsters[(ushort)Monster.HornedWarrior], 960, 18, 1800, this, true, type) { Repeat = true });
+                    Effects.Add(new BuffEffect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.HornedWarrior)], 960, 18, 1800, this, true, type) { Repeat = true });
                     break;
                 case BuffType.Mon409BShieldBuff:
-                    Effects.Add(new BuffEffect(Libraries.Monsters[(ushort)Monster.Mon409B], 1334, 7, 1800, this, true, type) { Repeat = true });
+                    Effects.Add(new BuffEffect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon409B)], 1334, 7, 1800, this, true, type) { Repeat = true });
                     break;		
                 case BuffType.ChieftainSwordBuff:
-                    Effects.Add(effect = new BuffEffect(Libraries.Monsters[(ushort)Monster.ChieftainSword], 1331, 6, 100, this, true, type) { Repeat = false, Light = 1 });
+                    Effects.Add(effect = new BuffEffect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.ChieftainSword)], 1331, 6, 100, this, true, type) { Repeat = false, Light = 1 });
                     effect.Complete += (o, e) =>
                     {
-                        Effects.Add(new BuffEffect(Libraries.Monsters[(ushort)Monster.ChieftainSword], 1337, 3, 600, this, true, type) { Repeat = true, Light = 1 });
+                        Effects.Add(new BuffEffect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.ChieftainSword)], 1337, 3, 600, this, true, type) { Repeat = true, Light = 1 });
                     };
                     break;
                 case BuffType.寒冰护甲:
-                    Effects.Add(effect = new BuffEffect(Libraries.Monsters[(ushort)Monster.ShardGuardian], 517, 11, 800, this, true, type) { Repeat = false, Light = 1, DrawBehind = true });
+                    Effects.Add(effect = new BuffEffect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.ShardGuardian)], 517, 11, 800, this, true, type) { Repeat = false, Light = 1, DrawBehind = true });
                     effect.Complete += (o, e) =>
                     {
-                        Effects.Add(new BuffEffect(Libraries.Monsters[(ushort)Monster.ShardGuardian], 528, 8, 1600, this, true, type) { Repeat = true, Light = 1 });
+                        Effects.Add(new BuffEffect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.ShardGuardian)], 528, 8, 1600, this, true, type) { Repeat = true, Light = 1 });
                     };
                     break;
                 case BuffType.ReaperPriestBuff:
-                    Effects.Add(effect = new BuffEffect(Libraries.Monsters[(ushort)Monster.ReaperPriest], 497, 16, 800, this, true, type) { Repeat = false, Light = 1, DrawBehind = true });
+                    Effects.Add(effect = new BuffEffect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.ReaperPriest)], 497, 16, 800, this, true, type) { Repeat = false, Light = 1, DrawBehind = true });
                     effect.Complete += (o, e) =>
                     {
-                        Effects.Add(new BuffEffect(Libraries.Monsters[(ushort)Monster.ReaperPriest], 479, 18, 1600, this, true, type) { Repeat = true, Light = 1 });
+                        Effects.Add(new BuffEffect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.ReaperPriest)], 479, 18, 1600, this, true, type) { Repeat = true, Light = 1 });
                     };
                     break;
                 case BuffType.至尊威严:
-                    Effects.Add(new BuffEffect(Libraries.Monsters[(ushort)Monster.NobleWarrior], 472, 6, 600, this, true, type) { Repeat = true, Light = 1 });
+                    Effects.Add(new BuffEffect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.NobleWarrior)], 472, 6, 600, this, true, type) { Repeat = true, Light = 1 });
                     break;
                 case BuffType.伤口加深:
-                    Effects.Add(new BuffEffect(Libraries.Monsters[(ushort)Monster.NobleAssassin], 544, 6, 600, this, true, type) { Repeat = true, Light = 1 });
+                    Effects.Add(new BuffEffect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.NobleAssassin)], 544, 6, 600, this, true, type) { Repeat = true, Light = 1 });
                     break;
                 case BuffType.死亡印记:
-                    Effects.Add(effect = new BuffEffect(Libraries.Monsters[(ushort)Monster.Butcher], 690, 1, 100, this, true, type) { Repeat = false, Light = 1 });
+                    Effects.Add(effect = new BuffEffect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Butcher)], 690, 1, 100, this, true, type) { Repeat = false, Light = 1 });
                     effect.Complete += (o, e) =>
                     {
-                        Effects.Add(new BuffEffect(Libraries.Monsters[(ushort)Monster.Butcher], 690, 10, 1600, this, true, type) { Repeat = true, Light = 1 });
+                        Effects.Add(new BuffEffect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Butcher)], 690, 10, 1600, this, true, type) { Repeat = true, Light = 1 });
                     };
                     break;
                 case BuffType.RiklebitesShield:
-                    Effects.Add(effect = new BuffEffect(Libraries.Monsters[(ushort)Monster.Riklebites], 1084, 3, 500, this, true, type) { Repeat = false, Light = 1 });
+                    Effects.Add(effect = new BuffEffect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Riklebites)], 1084, 3, 500, this, true, type) { Repeat = false, Light = 1 });
                     effect.Complete += (o, e) =>
                     {
-                    Effects.Add(new BuffEffect(Libraries.Monsters[(ushort)Monster.Riklebites], 1087, 5, 800, this, true, type) { Repeat = true, Light = 1 });
-                    Effects.Add(new BuffEffect(Libraries.Monsters[(ushort)Monster.Riklebites], 1094, 8, 800, this, true, type) { Repeat = true, DrawBehind = true });
+                    Effects.Add(new BuffEffect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Riklebites)], 1087, 5, 800, this, true, type) { Repeat = true, Light = 1 });
+                    Effects.Add(new BuffEffect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Riklebites)], 1094, 8, 800, this, true, type) { Repeat = true, DrawBehind = true });
                     };
                     break;
                 case BuffType.绝对封锁:
-                    Effects.Add(new BuffEffect(Libraries.Monsters[(ushort)Monster.Mon562N], 648, 10, 600, this, true, type) { Repeat = true, Light = 1 });
+                    Effects.Add(new BuffEffect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon562N)], 648, 10, 600, this, true, type) { Repeat = true, Light = 1 });
                     break;
                 case BuffType.Mon564NSealing:
-                    Effects.Add(new BuffEffect(Libraries.Monsters[(ushort)Monster.Mon564N], 1016, 10, 600, this, true, type) { Repeat = true, Light = 1 });
+                    Effects.Add(new BuffEffect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon564N)], 1016, 10, 600, this, true, type) { Repeat = true, Light = 1 });
                     break;
                 case BuffType.烈火焚烧:
-                    Effects.Add(new BuffEffect(Libraries.Monsters[(ushort)Monster.Mon571B], 574, 10, 600, this, true, type) { Repeat = true, Light = 1 });
+                    Effects.Add(new BuffEffect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon571B)], 574, 10, 600, this, true, type) { Repeat = true, Light = 1 });
                     break;
                 case BuffType.防御诅咒:
-                    Effects.Add(new BuffEffect(Libraries.Monsters[(ushort)Monster.Mon573B], 562, 6, 600, this, true, type) { Repeat = true, Light = 1 });
+                    Effects.Add(new BuffEffect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon573B)], 562, 6, 600, this, true, type) { Repeat = true, Light = 1 });
                     break;
                 case BuffType.Mon579BShield:
-                    Effects.Add(effect = new BuffEffect(Libraries.Monsters[(ushort)Monster.Mon579B], 572, 5, 500, this, true, type) { Repeat = false, Light = 1 });
+                    Effects.Add(effect = new BuffEffect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon579B)], 572, 5, 500, this, true, type) { Repeat = false, Light = 1 });
                     effect.Complete += (o, e) =>
                     {
-                    Effects.Add(new BuffEffect(Libraries.Monsters[(ushort)Monster.Mon579B], 577, 10, 600, this, true, type) { Repeat = true, Light = 1 });
+                    Effects.Add(new BuffEffect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon579B)], 577, 10, 600, this, true, type) { Repeat = true, Light = 1 });
                     };
                     break;
                 case BuffType.Mon580BShield:
-                    Effects.Add(effect = new BuffEffect(Libraries.Monsters[(ushort)Monster.Mon580B], 858, 6, 500, this, true, type) { Repeat = false, Light = 1 });
+                    Effects.Add(effect = new BuffEffect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon580B)], 858, 6, 500, this, true, type) { Repeat = false, Light = 1 });
                     effect.Complete += (o, e) =>
                     {
-                    Effects.Add(new BuffEffect(Libraries.Monsters[(ushort)Monster.Mon580B], 864, 18, 800, this, true, type) { Repeat = true, Light = 1 });
+                    Effects.Add(new BuffEffect(Libraries.Monsters[CrystalMonsterProtocol.ToWireImage(Monster.Mon580B)], 864, 18, 800, this, true, type) { Repeat = true, Light = 1 });
                     };
                     break;
             }

@@ -44,7 +44,7 @@ namespace Client.MirControls
         {
             base.OnLocationChanged();
             if (TextBox != null && !TextBox.IsDisposed)
-                TextBox.Location = DisplayLocation;
+                ApplyNativeTextBoxState();
 
             TextureValid = false;
             Redraw();
@@ -142,6 +142,32 @@ namespace Client.MirControls
         public readonly TextBox TextBox;
         private Pen CaretPen;
 
+        // The visible edit box is drawn from ControlTexture. Keep the native WinForms control
+        // alive for keyboard/IME input, but always move it outside the client area so its
+        // unscaled coordinates cannot paint over a scaled window or fullscreen surface.
+        private static readonly Point HiddenTextBoxLocation = new Point(-32000, -32000);
+
+        private void ApplyNativeTextBoxState()
+        {
+            if (TextBox == null || TextBox.IsDisposed)
+                return;
+
+            TextBox.Location = HiddenTextBoxLocation;
+            TextBox.Visible = Visible && TextBox.Parent != null;
+        }
+
+        internal static void RefreshNativeTextBoxStates()
+        {
+            if (Program.Form == null || Program.Form.IsDisposed)
+                return;
+
+            foreach (Control control in Program.Form.Controls)
+            {
+                if (control.Tag is MirTextBox mirTextBox)
+                    mirTextBox.ApplyNativeTextBoxState();
+            }
+        }
+
         #endregion
 
         #region Label
@@ -197,7 +223,7 @@ namespace Client.MirControls
             base.OnVisibleChanged();
 
             if (TextBox != null && !TextBox.IsDisposed)
-                TextBox.Visible = Visible;
+                ApplyNativeTextBoxState();
         }
         private void TextBox_VisibleChanged(object sender, EventArgs e)
         {
@@ -253,7 +279,7 @@ namespace Client.MirControls
                 BorderStyle = BorderStyle.None,
                 Font = new System.Drawing.Font(Settings.FontName, 10F * 96f / CMain.Graphics.DpiX),
                 ForeColor = ForeColour,
-                Location = DisplayLocation,
+                Location = HiddenTextBoxLocation,
                 Size = Size,
                 Visible = Visible,
                 Tag = this,
@@ -288,8 +314,6 @@ namespace Client.MirControls
         protected unsafe override void CreateTexture()
         {
             //CMain.SaveError(DXManager.PrintParentMethod());
-
-            if (!Settings.FullScreen) return;
 
             if (Size.IsEmpty)
                 return;
@@ -389,6 +413,7 @@ namespace Client.MirControls
         void MirTextBox_Shown(object sender, EventArgs e)
         {
             TextBox.Parent = Program.Form;
+            ApplyNativeTextBoxState();
             CMain.Ctrl = false;
             CMain.Shift = false;
             CMain.Alt = false;
@@ -425,7 +450,7 @@ namespace Client.MirControls
             if ((box1 != null && box1 != Parent) || (box2 != null && box2 != Parent)  || (box3 != null && box3 != Parent))
                 TextBox.Visible = false;
             else
-                TextBox.Visible = Visible && TextBox.Parent != null;
+                ApplyNativeTextBoxState();
         }
 
 

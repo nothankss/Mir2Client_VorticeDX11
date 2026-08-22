@@ -2892,7 +2892,9 @@ namespace Client.MirObjects
                                             {
                                                 missile.Complete += (o, e) =>
                                                 {
-                                                    SoundManager.PlaySound(20000 + (ushort)Spell * 10 + 7);//sound M130-7
+                                                    // SummonSnakes ships with M137-6, not M137-7.
+                                                    int soundSuffix = Spell == Spell.SummonSnakes ? 6 : 7;
+                                                    SoundManager.PlaySound(20000 + (ushort)Spell * 10 + soundSuffix);
                                                 };
                                             }
                                             break;
@@ -3407,7 +3409,9 @@ namespace Client.MirObjects
                                             {
                                                 if (missile.Target.CurrentAction == MirAction.死后尸体) return;
                                                 missile.Target.Effects.Add(new Effect(Libraries.Magic3, 420, 8, 800, missile.Target));
-                                                SoundManager.PlaySound(20000 + (ushort)Spell.CatTongue * 10 + 1);
+                                                // The audited Crystal resource set has M107-2 as the impact
+                                                // sound; M107-1 is absent from every available client.
+                                                SoundManager.PlaySound(20000 + (ushort)Spell.CatTongue * 10 + 2);
                                             };
                                         }
                                         break;

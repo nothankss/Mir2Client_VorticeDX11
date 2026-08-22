@@ -100,8 +100,9 @@ namespace Client.MirNetwork
             {
                 _client.Client.BeginReceive(_rawBytes, 0, _rawBytes.Length, SocketFlags.None, ReceiveData, _rawBytes);
             }
-            catch
+            catch (Exception ex)
             {
+                if (Settings.LogErrors) CMain.SaveError($"[Network.BeginReceive] {ex}");
                 Disconnect();
             }
         }
@@ -115,15 +116,18 @@ namespace Client.MirNetwork
             {
                 dataRead = _client.Client.EndReceive(result);
             }
-            catch
+            catch (Exception ex)
             {
+                if (Settings.LogErrors) CMain.SaveError($"[Network.EndReceive] {ex}");
                 Disconnect();
                 return;
             }
 
             if (dataRead == 0)
             {
+                if (Settings.LogErrors) CMain.SaveError("[Network.ReceiveData] Server closed the socket (0 bytes received).");
                 Disconnect();
+                return;
             }
 
             byte[] rawBytes = result.AsyncState as byte[];
@@ -155,8 +159,9 @@ namespace Client.MirNetwork
             {
                 _client.Client.BeginSend(data.ToArray(), 0, data.Count, SocketFlags.None, SendData, null);
             }
-            catch
+            catch (Exception ex)
             {
+                if (Settings.LogErrors) CMain.SaveError($"[Network.BeginSend] {ex}");
                 Disconnect();
             }
         }

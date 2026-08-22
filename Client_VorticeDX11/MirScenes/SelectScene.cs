@@ -36,7 +36,13 @@ namespace Client.MirScenes
                 Index = 64,
                 Library = Libraries.Prguse,
                 Parent = this,
+                AutoSize = false,
+                DrawImage = false,
+                Size = new Size(Settings.ScreenWidth, Settings.ScreenHeight),
             };
+            Background.BeforeDraw += (o, e) =>
+                Libraries.Prguse.Draw(64, Point.Empty,
+                    new Size(Settings.ScreenWidth, Settings.ScreenHeight), Color.White);
 
             Title = new MirImageControl
             {
